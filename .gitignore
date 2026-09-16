@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime secrets/state
+*.env
+*.key
+*.pem
+*.token
+*.db
+*.sqlite
+*.sqlite3
+
+# OpenShield runtime
+openshield.env
+id_ed25519
+agent-config.json
+
+# Scan/runtime evidence
+scan-output/
+runtime-data/
+
+# VM and package artifacts
+*.qcow2
+*.vmdk
+*.ova
+*.iso
+*.rpm
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
