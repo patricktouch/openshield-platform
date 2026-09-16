@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenShield - Scans</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        select, button {
+            padding: 8px;
+            margin-bottom: 15px;
+            min-width: 320px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 1000px;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #111;
+            color: #eee;
+            padding: 15px;
+            width: 950px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Security Scans</h1>
+
+{% if message %}
+    {% if status == "success" %}
+        <p class="success">● {{ message }}</p>
+    {% else %}
+        <p class="error">● {{ message }}</p>
+    {% endif %}
+{% endif %}
+
+<h2>Start Security Assessment</h2>
+
+<form method="post" action="/scans">
+
+    <label>Authorized Asset</label><br>
+    <select name="asset_id" required>
+        {% for asset in assets %}
+        <option value="{{ asset.id }}">
+            {{ asset.name }} - {{ asset.target }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br>
+
+    <label>Kali Scanner</label><br>
+    <select name="scanner_id" required>
+        {% for scanner in scanners %}
+        <option value="{{ scanner.id }}">
+            {{ scanner.name }} - {{ scanner.ip_address }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br>
+
+    <label>Scan Profile</label><br>
+    <select name="profile" required>
+
+        <option value="discovery">
+            Discovery - Nmap Top 100 Ports + Service Detection
+        </option>
+
+        <option value="vulnerability">
+            Vulnerability - Nuclei Security Assessment
+        </option>
+
+        <option value="authenticated_vulnerability">
+            Vulnerability - Authenticated Nuclei Assessment
+        </option>
+	<option value="credentialed_linux">
+    		Credentialed Linux Assessment - SSH
+	</option>
+
+    </select>
+
+    <br>
+
+    <label>Authentication Profile</label><br>
+    <select name="auth_profile_id">
+
+        <option value="">None</option>
+
+        {% for auth in auth_profiles %}
+        <option value="{{ auth.id }}">
+            {{ auth.name }} - {{ auth.asset_name }} - {{ auth.auth_type }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+
+    <br>
+
+	<label>Credential Profile</label><br>
+
+	<select name="credential_profile_id">
+
+    	<option value="">None</option>
+
+    	{% for credential in credential_profiles %}
+    	<option value="{{ credential.id }}">
+        	{{ credential.name }} -
+        	{{ credential.asset_name }} -
+        	{{ credential.username }}
+    	</option>
+    	{% endfor %}
+
+</select>
+
+<br>
+
+    <button type="submit">
+        Start Assessment
+    </button>
+
+</form>
+
+{% if scan_output %}
+
+<h2>Latest Scan Output</h2>
+
+<pre>{{ scan_output }}</pre>
+
+{% endif %}
+
+<h2>Discovered Services</h2>
+
+{% if services %}
+
+<table>
+    <tr>
+        <th>Asset</th>
+        <th>Target</th>
+        <th>Port</th>
+        <th>Protocol</th>
+        <th>State</th>
+        <th>Service</th>
+        <th>Product</th>
+        <th>Version</th>
+    </tr>
+
+    {% for service in services %}
+    <tr>
+        <td>{{ service.asset_name }}</td>
+        <td>{{ service.target }}</td>
+        <td>{{ service.port }}</td>
+        <td>{{ service.protocol }}</td>
+        <td>{{ service.state }}</td>
+        <td>{{ service.service }}</td>
+        <td>{{ service.product }}</td>
+        <td>{{ service.version }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No discovered services yet.</p>
+
+{% endif %}
+
+<h2>Recent Scans</h2>
+
+{% if scans %}
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Asset</th>
+        <th>Target</th>
+        <th>Scanner</th>
+        <th>Profile</th>
+        <th>Status</th>
+        <th>Started</th>
+        <th>Completed</th>
+    </tr>
+
+    {% for scan in scans %}
+
+    <tr>
+        #<td>{{ scan.id }}</td>
+	<td> <a href="/scans/{{ scan.id }}">
+        {{ scan.id }}
+    	</a>
+	</td>
+        <td>{{ scan.asset_name }}</td>
+        <td>{{ scan.target }}</td>
+        <td>{{ scan.scanner_name }}</td>
+        <td>{{ scan.profile }}</td>
+        <td>{{ scan.status }}</td>
+        <td>{{ scan.started_at }}</td>
+        <td>{{ scan.completed_at }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No scans have been executed yet.</p>
+
+{% endif %}
+
+<br><br>
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

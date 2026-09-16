@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>OpenShield - Authentication Profiles</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        input, select {
+            width: 350px;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 18px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 950px;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Authentication Profiles</h1>
+
+{% if message %}
+    <p class="{{ status }}">
+        ● {{ message }}
+    </p>
+{% endif %}
+
+<h2>Add Authentication Profile</h2>
+
+<form method="post" action="/auth-profiles">
+
+    <label>Profile Name</label><br>
+    <input
+        type="text"
+        name="name"
+        required
+    >
+
+    <br>
+
+    <label>Authorized Asset</label><br>
+
+    <select name="asset_id" required>
+
+        {% for asset in assets %}
+        <option value="{{ asset.id }}">
+            {{ asset.name }} - {{ asset.target }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <br>
+
+    <label>Authentication Type</label><br>
+
+    <select name="auth_type" required>
+
+        <option value="basicauth">
+            Basic Authentication
+        </option>
+
+        <option value="bearertoken">
+            Bearer Token
+        </option>
+
+        <option value="cookie">
+            Session Cookie
+        </option>
+
+        <option value="header">
+            Custom Header
+        </option>
+
+    </select>
+
+    <br>
+
+    <label>Secret File Path on Kali</label><br>
+
+	<input
+    type="text"
+    name="secret_file"
+    value=""
+    placeholder="/etc/openshield/secrets/ubuntu-test.yaml"
+    autocomplete="off"
+    required
+>
+
+    <br>
+
+    <button type="submit">
+        Add Authentication Profile
+    </button>
+
+</form>
+
+
+<h2>Configured Authentication Profiles</h2>
+
+{% if profiles %}
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Asset</th>
+        <th>Target</th>
+        <th>Auth Type</th>
+        <th>Secret File</th>
+        <th>Status</th>
+    </tr>
+
+    {% for profile in profiles %}
+
+    <tr>
+        <td>{{ profile.id }}</td>
+        <td>{{ profile.name }}</td>
+        <td>{{ profile.asset_name }}</td>
+        <td>{{ profile.target }}</td>
+        <td>{{ profile.auth_type }}</td>
+        <td>{{ profile.secret_file }}</td>
+        <td>{{ profile.status }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No authentication profiles configured.</p>
+
+{% endif %}
+
+
+<br><br>
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+
+</html>

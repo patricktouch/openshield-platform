@@ -1,0 +1,503 @@
+{% extends "base.html" %}
+
+{% block title %}
+OpenShield - Executive Security Report
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.report-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.report-header {
+    margin-bottom: 25px;
+}
+
+.report-subtitle {
+    color: #666;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background: white;
+    border: 1px solid #d9e1e8;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.metric-number {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.metric-label {
+    color: #666;
+    margin-top: 5px;
+}
+
+.report-section {
+    background: white;
+    border: 1px solid #d9e1e8;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.report-section h2 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    font-weight: 600;
+}
+
+.status-pass {
+    font-weight: 600;
+}
+
+.status-fail {
+    font-weight: 600;
+}
+
+.score {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.not-calculated {
+    color: #777;
+    font-style: italic;
+}
+
+</style>
+
+
+<div class="report-container">
+
+    <div class="report-header">
+
+        <h1>
+            Executive Security Posture Report
+        </h1>
+
+        <div class="report-subtitle">
+            OpenShield Security Assessment Platform
+        </div>
+
+    </div>
+
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+            <div class="metric-number">
+                {{ asset_count }}
+            </div>
+            <div class="metric-label">
+                Authorized Assets
+            </div>
+        </div>
+
+
+        <div class="metric-card">
+            <div class="metric-number">
+                {{ scan_summary["completed"] or 0 }}
+            </div>
+            <div class="metric-label">
+                Completed Assessments
+            </div>
+        </div>
+
+
+        <div class="metric-card">
+            <div class="metric-number">
+                {{ service_count }}
+            </div>
+            <div class="metric-label">
+                Exposed Services
+            </div>
+        </div>
+
+
+        <div class="metric-card">
+            <div class="metric-number">
+                {{ scan_summary["failed"] or 0 }}
+            </div>
+            <div class="metric-label">
+                Failed Assessments
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="report-section">
+
+        <h2>
+            Overall Security Posture
+        </h2>
+
+        <p class="not-calculated">
+            Security score will be calculated after all assessment
+            categories are normalized into the OpenShield risk engine.
+        </p>
+
+    </div>
+
+
+    <div class="report-section">
+
+        <h2>
+            Assessment Coverage
+        </h2>
+
+        <table>
+
+            <tr>
+                <th>Assessment Area</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Initial Access Assessment</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>Discovery</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>Credentialed Assessment</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>CIS-Aligned Compliance</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>Privilege Escalation</td>
+                <td>Not Yet Assessed</td>
+            </tr>
+
+            <tr>
+                <td>Defense Evasion</td>
+                <td>Not Yet Assessed</td>
+            </tr>
+
+            <tr>
+                <td>Lateral Movement</td>
+                <td>Not Yet Assessed</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <div class="report-section">
+
+        <h2>
+            CIS-Aligned Security Posture
+        </h2>
+
+        {% if compliance %}
+
+            {% for item in compliance %}
+
+            <h3>
+                {{ item["asset_name"] }}
+                -
+                {{ item["target"] }}
+            </h3>
+
+            <div class="score">
+                {{ "%.0f"|format(item["score"]) }}%
+            </div>
+
+            <p>
+                Passed:
+                {{ item["passed_checks"] }}
+
+                &nbsp; | &nbsp;
+
+                Failed:
+                {{ item["failed_checks"] }}
+
+                &nbsp; | &nbsp;
+
+                Errors:
+                {{ item["error_checks"] }}
+            </p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                No compliance assessment data available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="report-section">
+
+        <h2>
+            Priority Compliance Gaps
+        </h2>
+
+        {% if compliance_gaps %}
+
+        <table>
+
+            <tr>
+                <th>Asset</th>
+                <th>Control</th>
+                <th>Issue</th>
+                <th>Severity</th>
+                <th>Status</th>
+            </tr>
+
+            {% for gap in compliance_gaps %}
+
+            <tr>
+
+                <td>
+                    {{ gap["asset_name"] }}
+                </td>
+
+                <td>
+                    {{ gap["control_id"] }}
+                </td>
+
+                <td>
+                    {{ gap["title"] }}
+                </td>
+
+                <td>
+                    {{ gap["severity"] }}
+                </td>
+
+                <td>
+                    {{ gap["status"] }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>
+                No compliance gaps identified.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="report-section">
+
+        <h2>
+            Known Security Findings
+        </h2>
+
+        {% if findings %}
+
+        <table>
+
+            <tr>
+                <th>Asset</th>
+                <th>Finding</th>
+                <th>Severity</th>
+                <th>Source</th>
+            </tr>
+
+            {% for finding in findings %}
+
+            <tr>
+
+                <td>
+                    {{ finding["asset_name"] }}
+                </td>
+
+                <td>
+                    {{ finding["title"] }}
+                </td>
+
+                <td>
+                    {{ finding["severity"] }}
+                </td>
+
+                <td>
+                    {{ finding["tool"] }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>
+                No normalized security findings available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+<h2>Windows Security Posture</h2>
+
+<div class="card">
+    <h3>Windows Agent Assessment</h3>
+
+    <p>
+        Assessed Assets:
+        <strong>{{ windows_summary['assessed_assets'] or 0 }}</strong>
+    </p>
+
+    <p>
+        Current Findings:
+        <strong>{{ windows_summary['current_findings'] or 0 }}</strong>
+    </p>
+</div>
+
+{% if windows_findings %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Asset</th>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Exposure</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for finding in windows_findings %}
+        <tr>
+            <td>
+                {{ finding['asset_name'] }}
+                <br>
+                <small>{{ finding['target'] }}</small>
+            </td>
+
+            <td>
+                <strong>{{ finding['title'] }}</strong>
+                <br>
+                <small>{{ finding['template_id'] }}</small>
+            </td>
+
+            <td>
+                {{ finding['severity'] | upper }}
+            </td>
+
+            <td>
+                {{ finding['matched_at'] }}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No current Windows security findings detected.</p>
+
+{% endif %}
+
+    <div class="report-section">
+
+        <h2>
+            Attack Surface Summary
+        </h2>
+
+        <table>
+
+            <tr>
+                <th>Asset</th>
+                <th>Service</th>
+                <th>Port</th>
+                <th>Protocol</th>
+            </tr>
+
+            {% for service in services %}
+
+            <tr>
+
+                <td>
+                    {{ service["asset_name"] }}
+                </td>
+
+                <td>
+                    {{ service["service"] }}
+                </td>
+
+                <td>
+                    {{ service["port"] }}
+                </td>
+
+                <td>
+                    {{ service["protocol"] }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <div class="report-section">
+
+        <h2>
+            Remediation Progress
+        </h2>
+
+        <p class="not-calculated">
+            Remediation and verification metrics will appear here after
+            OpenShield remediation tracking is enabled.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

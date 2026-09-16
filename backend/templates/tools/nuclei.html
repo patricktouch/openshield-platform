@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}OpenShield - Nuclei Scanner{% endblock %}
+
+{% block extra_css %}
+
+.tool-panel {
+    max-width: 760px;
+    background: #ffffff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+}
+
+.option-group {
+    margin-top: 12px;
+}
+
+.option-group label {
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+button {
+    padding: 11px 22px;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.info-box {
+    margin-top: 24px;
+    padding: 16px;
+    background: #f5f7fa;
+    border-left: 4px solid #6b7280;
+}
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>Nuclei Vulnerability Assessment</h1>
+
+<p>
+    Perform an authorized vulnerability assessment using Nuclei
+    on the selected Kali Linux scanner.
+</p>
+
+<div class="tool-panel">
+
+    <form method="post" action="/tools/nuclei/run">
+
+        <div class="form-row">
+
+            <label>Authorized Asset</label>
+
+            <select name="asset_id" required>
+
+                {% for asset in assets %}
+
+                <option value="{{ asset.id }}">
+                    {{ asset.name }} - {{ asset.target }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Kali Scanner</label>
+
+            <select name="scanner_id" required>
+
+                {% for scanner in scanners %}
+
+                <option value="{{ scanner.id }}">
+                    {{ scanner.name }} - {{ scanner.ip_address }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Scan Type</label>
+
+            <select name="scan_type" required>
+
+                <option value="standard">
+                    Standard Vulnerability Scan
+                </option>
+
+                <option value="authenticated">
+                    Authenticated Vulnerability Scan
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Authentication Profile</label>
+
+            <select name="auth_profile_id">
+
+                <option value="">
+                    None
+                </option>
+
+                {% for profile in auth_profiles %}
+
+                <option value="{{ profile.id }}">
+                    {{ profile.name }} -
+                    {{ profile.asset_name }} -
+                    {{ profile.auth_type }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Severity</label>
+
+            <div class="option-group">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="severity"
+                        value="critical"
+                        checked
+                    >
+                    Critical
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="severity"
+                        value="high"
+                        checked
+                    >
+                    High
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="severity"
+                        value="medium"
+                        checked
+                    >
+                    Medium
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="severity"
+                        value="low"
+                        checked
+                    >
+                    Low
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit">
+            Start Nuclei Scan
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="info-box">
+
+    <strong>Current scope:</strong>
+
+    Nuclei scans are executed only against explicitly authorized
+    OpenShield assets.
+
+    Authenticated scans use an existing OpenShield
+    Authentication Profile.
+
+</div>
+
+{% endblock %}

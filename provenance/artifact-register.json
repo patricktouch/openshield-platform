@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "file": "openshield-server-1.0.0-1.el10.noarch.rpm",
+      "size_bytes": 56850,
+      "sha256": "e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83",
+      "location": "Retain outside Git in restricted team artifact storage; exact storage URI and object version not yet recorded."
+    },
+    {
+      "file": "Vul-Framework_RPM_Audit_Evidence.zip",
+      "size_bytes": 73212,
+      "sha256": "96aa65d3f4eaa78c922bfbb8b96ee1bc8ab3f7925e13f47b41b31eab6bde6b72",
+      "location": "Retain outside Git in restricted team artifact storage; exact storage URI and object version not yet recorded."
+    },
+    {
+      "file": "Vul-Framework_RPM_Static_Audit.md",
+      "size_bytes": 24316,
+      "sha256": "a7a0ac38917641d4e3464c5156483d7212ee6b3dfb7adff4ef305f5752780424",
+      "location": "Retain outside Git in restricted team artifact storage; exact storage URI and object version not yet recorded."
+    }
+  ],
+  "storage_note": "Do not commit raw RPMs, VM images, private keys, live databases, or real target evidence."
+}

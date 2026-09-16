@@ -1,0 +1,69 @@
+=== preinstall (RPM tag 1023) ===
+
+# Create OpenShield service account if it does not exist
+if ! getent group openshield >/dev/null 2>&1; then
+    groupadd -r openshield
+fi
+
+if ! getent passwd openshield >/dev/null 2>&1; then
+    useradd \
+        -r \
+        -g openshield \
+        -d /var/lib/openshield \
+        -s /sbin/nologin \
+        openshield
+fi
+
+exit 0
+
+=== postinstall (RPM tag 1024) ===
+
+systemctl daemon-reload >/dev/null 2>&1 || :
+
+mkdir -p /var/lib/openshield
+mkdir -p /etc/openshield
+
+chown openshield:openshield /var/lib/openshield
+chmod 750 /var/lib/openshield
+
+echo
+echo "OpenShield installed."
+echo
+echo "Run:"
+echo
+echo "    sudo openshield-setup"
+echo
+echo "to complete configuration."
+echo
+
+exit 0
+
+=== preuninstall (RPM tag 1025) ===
+
+if [ "$1" -eq 0 ]; then
+    systemctl stop openshield >/dev/null 2>&1 || :
+    systemctl disable openshield >/dev/null 2>&1 || :
+fi
+
+exit 0
+
+=== postuninstall (RPM tag 1026) ===
+
+systemctl daemon-reload >/dev/null 2>&1 || :
+
+exit 0
+
+=== pretransaction (RPM tag 1151) ===
+null
+
+=== posttransaction (RPM tag 1152) ===
+null
+
+=== trigger_scripts (RPM tag 1065) ===
+null
+
+=== file_trigger_scripts (RPM tag 5066) ===
+null
+
+=== transaction_file_trigger_scripts (RPM tag 5076) ===
+null

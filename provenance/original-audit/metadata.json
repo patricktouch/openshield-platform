@@ -1,0 +1,34 @@
+{
+  "artifact": "openshield-server-1.0.0-1.el10.noarch.rpm",
+  "sha256": "e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83",
+  "file_size_bytes": 56850,
+  "name": "openshield-server",
+  "version": "1.0.0",
+  "release": "1.el10",
+  "epoch": null,
+  "architecture": "noarch",
+  "os": "linux",
+  "summary": [
+    "OpenShield Security Assessment Platform"
+  ],
+  "description": [
+    "OpenShield is a centralized security assessment platform designed\nto help resource-constrained organizations perform repeatable\nsecurity assessments, normalize findings, prioritize remediation,\nverify improvements, and provide management-level reporting."
+  ],
+  "license": "Proprietary",
+  "url": "https://localhost/openshield",
+  "buildhost": "localhost",
+  "build_time_utc": "2026-09-13T23:41:56+00:00",
+  "build_rpm_version": "4.19.1.1",
+  "source_rpm_label": "openshield-server-1.0.0-1.el10.src.rpm",
+  "vendor": null,
+  "packager": null,
+  "installed_size_header_bytes": 1623600,
+  "payload_format": "cpio",
+  "payload_compressor": "zstd",
+  "payload_compression_flags": "19",
+  "build_platform": "noarch-redhat-linux-gnu",
+  "build_optflags": "-O2 -flto=auto -ffat-lto-objects -fexceptions -g -grecord-gcc-switches -pipe -Wall -Wno-complain-wrong-lang -Werror=format-security -Wp,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/redhat/redhat-hardened-cc1 -fstack-protector-strong -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1  -m64 -march=x86-64-v3 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -mtls-dialect=gnu2  ",
+  "signature_status": "UNSIGNED - no embedded OpenPGP signature",
+  "publisher_expected_sha256": "Not provided; cannot independently authenticate provenance",
+  "assessment_date": "2026-09-13"
+}

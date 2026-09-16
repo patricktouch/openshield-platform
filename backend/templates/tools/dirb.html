@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}OpenShield - DIRB Web Content Discovery{% endblock %}
+
+{% block content %}
+
+<style>
+    .tool-card {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #d9e1e8;
+        border-radius: 8px;
+        padding: 28px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .tool-card h1 {
+        margin-top: 0;
+    }
+
+    .tool-description {
+        margin-bottom: 25px;
+        color: #555;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #c8d0d8;
+        border-radius: 5px;
+        background: white;
+    }
+
+    .scan-button {
+        padding: 11px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .notice {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 5px;
+        background: #f5f7f9;
+        border: 1px solid #d9e1e8;
+    }
+</style>
+
+
+<div class="tool-card">
+
+    <h1>DIRB Web Content Discovery</h1>
+
+    <p class="tool-description">
+        Discover hidden web directories and files on an authorized web asset
+        using DIRB on the selected Kali Linux scanner.
+    </p>
+
+    <form method="post" action="/tools/dirb/run">
+
+        <div class="form-group">
+            <label for="asset_id">Asset</label>
+
+            <select name="asset_id" id="asset_id" required>
+                {% for asset in assets %}
+                <option value="{{ asset.id }}">
+                    {{ asset.name }} - {{ asset.target }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="scanner_id">Kali Scanner</label>
+
+            <select name="scanner_id" id="scanner_id" required>
+                {% for scanner in scanners %}
+                <option value="{{ scanner.id }}">
+                    {{ scanner.name }} - {{ scanner.ip_address }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="protocol">Protocol</label>
+
+            <select name="protocol" id="protocol" required>
+                <option value="https">HTTPS</option>
+                <option value="http">HTTP</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="wordlist">Wordlist</label>
+
+            <select name="wordlist" id="wordlist" required>
+                <option value="common">
+                    Common - /usr/share/dirb/wordlists/common.txt
+                </option>
+            </select>
+        </div>
+
+
+        <button class="scan-button" type="submit">
+            Start DIRB Scan
+        </button>
+
+    </form>
+
+
+    <div class="notice">
+        DIRB performs web content discovery against authorized OpenShield assets.
+        The scan executes remotely on the selected Kali scanner.
+    </div>
+
+</div>
+
+{% endblock %}

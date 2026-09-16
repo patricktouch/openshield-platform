@@ -1,0 +1,10 @@
+{
+  "whole_rpm_sha256": "e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83",
+  "verified_regular_files": 74,
+  "selected_regular_files": 23,
+  "excluded_backup_candidates": 51,
+  "payload_sha256": "067cd705c5b55095b0e26b809502faa50b44ff532015aeb1094b1e50f8844e3c",
+  "rpm_header_parsed_payload_offset": 20549,
+  "source_files_executed": false,
+  "symlinks_created": false
+}

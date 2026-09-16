@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block title %}OpenShield - CIS Linux Benchmark Assessment{% endblock %}
+
+{% block extra_css %}
+
+.tool-panel {
+    max-width: 760px;
+    background: #ffffff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+}
+
+button {
+    padding: 11px 22px;
+    min-width: 200px;
+    cursor: pointer;
+}
+
+.info-box {
+    margin-top: 24px;
+    padding: 16px;
+    background: #f5f7fa;
+    border-left: 4px solid #6b7280;
+}
+
+.warning-box {
+    margin-top: 20px;
+    padding: 14px;
+    background: #fff8e6;
+    border-left: 4px solid #d4a017;
+}
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>CIS Linux Benchmark Assessment</h1>
+
+<p>
+    Perform an authorized credentialed configuration assessment
+    of a Linux system against the selected security benchmark profile.
+</p>
+
+
+<div class="tool-panel">
+
+    <form method="post" action="/tools/cis-linux/run">
+
+        <!-- ==================================================
+             Authorized Asset
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label for="asset_id">
+                Authorized Asset
+            </label>
+
+            <select
+                id="asset_id"
+                name="asset_id"
+                required
+            >
+
+                {% for asset in assets %}
+
+                <option value="{{ asset.id }}">
+                    {{ asset.name }} - {{ asset.target }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Kali Scanner
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label for="scanner_id">
+                Kali Scanner
+            </label>
+
+            <select
+                id="scanner_id"
+                name="scanner_id"
+                required
+            >
+
+                {% for scanner in scanners %}
+
+                <option value="{{ scanner.id }}">
+                    {{ scanner.name }} - {{ scanner.ip_address }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Credential Profile
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label for="credential_profile_id">
+                Credential Profile
+            </label>
+
+            <select
+                id="credential_profile_id"
+                name="credential_profile_id"
+                required
+            >
+
+                <option value="">
+                    Select Credential Profile
+                </option>
+
+                {% for credential in credential_profiles %}
+
+                <option value="{{ credential.id }}">
+                    {{ credential.name }}
+                    - {{ credential.username }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Benchmark
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label for="benchmark">
+                Benchmark
+            </label>
+
+            <select
+                id="benchmark"
+                name="benchmark"
+                required
+            >
+
+                <option value="ubuntu">
+                    Ubuntu Linux
+                </option>
+
+                <option value="debian">
+                    Debian Linux
+                </option>
+
+                <option value="rhel">
+                    Red Hat Enterprise Linux
+                </option>
+
+                <option value="rocky">
+                    Rocky Linux
+                </option>
+
+                <option value="alma">
+                    AlmaLinux
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Benchmark Level
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label for="benchmark_level">
+                Benchmark Level
+            </label>
+
+            <select
+                id="benchmark_level"
+                name="benchmark_level"
+                required
+            >
+
+                <option value="level1_server">
+                    Level 1 - Server
+                </option>
+
+                <option value="level1_workstation">
+                    Level 1 - Workstation
+                </option>
+
+                <option value="level2_server">
+                    Level 2 - Server
+                </option>
+
+                <option value="level2_workstation">
+                    Level 2 - Workstation
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Assessment Scope
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label for="assessment_scope">
+                Assessment Scope
+            </label>
+
+            <select
+                id="assessment_scope"
+                name="assessment_scope"
+                required
+            >
+
+                <option value="full">
+                    Full Benchmark
+                </option>
+
+                <option value="filesystem">
+                    Filesystem Configuration
+                </option>
+
+                <option value="services">
+                    Services
+                </option>
+
+                <option value="network">
+                    Network Configuration
+                </option>
+
+                <option value="logging">
+                    Logging and Auditing
+                </option>
+
+                <option value="authentication">
+                    Accounts and Authentication
+                </option>
+
+                <option value="ssh">
+                    SSH Hardening
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Submit
+             ================================================== -->
+
+        <button type="submit">
+            Start CIS Assessment
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="info-box">
+
+    <strong>Assessment Method:</strong>
+
+    This assessment uses an approved OpenShield credential profile
+    to perform configuration checks against the selected authorized
+    Linux asset.
+
+    <br><br>
+
+    Results may include:
+
+    <ul>
+        <li>PASS - Configuration meets the selected requirement</li>
+        <li>FAIL - Configuration does not meet the selected requirement</li>
+        <li>NOT APPLICABLE - Control does not apply to the target</li>
+        <li>ERROR - Control could not be evaluated</li>
+    </ul>
+
+</div>
+
+
+<div class="warning-box">
+
+    <strong>Authorization:</strong>
+
+    CIS configuration assessments should only be performed against
+    systems explicitly authorized within OpenShield.
+
+</div>
+
+{% endblock %}
