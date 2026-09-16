@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}OpenShield - Nmap Scanner{% endblock %}
+
+{% block extra_css %}
+
+.tool-panel {
+    max-width: 760px;
+    background: #ffffff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+}
+
+.option-group {
+    margin-top: 12px;
+}
+
+.option-group label {
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+button {
+    padding: 11px 22px;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.info-box {
+    margin-top: 24px;
+    padding: 16px;
+    background: #f5f7fa;
+    border-left: 4px solid #6b7280;
+}
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>Nmap Network Discovery</h1>
+
+<p>
+    Perform an authorized network and service discovery scan
+    using Nmap on the selected Kali Linux scanner.
+</p>
+
+<div class="tool-panel">
+
+    <form method="post" action="/tools/nmap/run">
+
+        <div class="form-row">
+
+            <label>Authorized Asset</label>
+
+            <select name="asset_id" required>
+
+                {% for asset in assets %}
+
+                <option value="{{ asset.id }}">
+                    {{ asset.name }} - {{ asset.target }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Kali Scanner</label>
+
+            <select name="scanner_id" required>
+
+                {% for scanner in scanners %}
+
+                <option value="{{ scanner.id }}">
+                    {{ scanner.name }} - {{ scanner.ip_address }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Port Profile</label>
+
+            <select name="port_profile" required>
+
+                <option value="top100">
+                    Top 100 Ports
+                </option>
+
+                <option value="top1000">
+                    Top 1000 Ports
+                </option>
+
+                <option value="all">
+                    All TCP Ports
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <label>Scan Options</label>
+
+            <div class="option-group">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="service_detection"
+                        value="yes"
+                        checked
+                    >
+                    Service Detection (-sV)
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="os_detection"
+                        value="yes"
+                    >
+                    OS Detection (-O)
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit">
+            Start Nmap Scan
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="info-box">
+
+    <strong>Current scope:</strong>
+
+    This page only supports approved Nmap options.
+    Arbitrary command-line arguments are not accepted.
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenShield - AI Guided Assessment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .generate-button {
+            background: #222;
+            color: white;
+        }
+
+        .approve-button {
+            background: #198754;
+            color: white;
+        }
+
+        .assessment-item {
+            border-left: 4px solid #198754;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+        }
+
+        .assessment-name {
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .assessment-description {
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .guidance-box {
+            margin-top: 20px;
+            background: #eef4ff;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .provider {
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #a00000;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>AI Guided Assessment</h1>
+
+        <div class="subtitle">
+            Minimum user effort. Maximum actionable security guidance.
+        </div>
+
+        <label for="asset">Select Asset</label>
+
+        <select id="asset">
+            {% for asset in assets %}
+            <option value="{{ asset['id'] }}">
+                {{ asset['name'] }} - {{ asset['target'] }}
+                ({{ asset['type'] }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="goal">
+            What would you like OpenShield to help you with?
+        </label>
+
+        <textarea
+            id="goal"
+            placeholder="Example: Help me assess this Windows web server"
+        ></textarea>
+
+        <button
+            class="generate-button"
+            onclick="generateAssessmentPlan()"
+        >
+            Generate Assessment Plan
+        </button>
+
+        <div id="error-box" class="error hidden"></div>
+    </div>
+
+
+    <div id="results-card" class="card hidden">
+
+        <h2>AI Recommended Assessment Plan</h2>
+
+        <div id="assessment-results"></div>
+
+        <div class="guidance-box">
+            <strong>Why OpenShield recommends this</strong>
+
+            <div id="guidance-reason"></div>
+
+            <div id="guidance-provider" class="provider"></div>
+        </div>
+
+        <button
+            class="approve-button"
+            onclick="approveAssessmentPlan()"
+        >
+            Approve Assessment Plan
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let currentPlan = null;
+
+async function generateAssessmentPlan() {
+
+    const assetId = document.getElementById("asset").value;
+    const goal = document.getElementById("goal").value.trim();
+
+    const errorBox = document.getElementById("error-box");
+    const resultsCard = document.getElementById("results-card");
+
+    errorBox.classList.add("hidden");
+
+    if (!goal) {
+        errorBox.innerText =
+            "Please describe what you would like OpenShield to assess.";
+
+        errorBox.classList.remove("hidden");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/api/genai/guided-assessment",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    asset_id: parseInt(assetId),
+                    goal: goal
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Unable to generate assessment plan."
+            );
+        }
+
+        const data = await response.json();
+
+        currentPlan = data;
+
+        const results =
+            document.getElementById("assessment-results");
+
+        results.innerHTML = "";
+
+        data.recommended_assessments.forEach(item => {
+
+            const div = document.createElement("div");
+
+            div.className = "assessment-item";
+
+            div.innerHTML = `
+                <div class="assessment-name">
+                    ✓ ${item.name}
+                </div>
+
+                <div class="assessment-description">
+                    ${item.description}
+                </div>
+            `;
+
+            results.appendChild(div);
+        });
+
+
+        document.getElementById(
+            "guidance-reason"
+        ).innerText =
+            data.guidance.reason ||
+            "OpenShield generated a recommended assessment plan.";
+
+
+        document.getElementById(
+            "guidance-provider"
+        ).innerText =
+            data.guidance.genai_used
+                ? "Guidance Provider: Gemini GenAI"
+                : "Guidance Provider: OpenShield deterministic engine";
+
+
+        resultsCard.classList.remove("hidden");
+
+    }
+    catch (error) {
+
+        errorBox.innerText = error.message;
+        errorBox.classList.remove("hidden");
+
+    }
+}
+
+
+function approveAssessmentPlan() {
+
+    if (!currentPlan) {
+        return;
+    }
+
+    const modules =
+        currentPlan.recommended_assessments
+            .map(item => item.name)
+            .join(", ");
+
+    alert(
+        "Assessment plan approved.\n\n" +
+        modules +
+        "\n\n" +
+        "Execution workflow will be connected next."
+    );
+}
+
+</script>
+
+</body>
+</html>

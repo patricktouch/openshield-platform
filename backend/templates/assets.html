@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>OpenShield - Assets</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            background: #17212b;
+            color: white;
+        }
+
+        .sidebar h2 {
+            padding: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #2b3d4f;
+        }
+
+        .main {
+            margin-left: 220px;
+            padding: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 800px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.1);
+        }
+
+        input, select {
+            width: 350px;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 18px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .authorized {
+            color: green;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="sidebar">
+
+    <h2>OpenShield</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/assets">Assets</a>
+    <a href="/scans">Scans</a>
+    <a href="/findings">Findings</a>
+    <a href="/scanners">Kali Scanners</a>
+    <a href="/reports">Reports</a>
+
+</div>
+
+
+<div class="main">
+
+    <h1>Asset Management</h1>
+
+
+    <div class="panel">
+
+        <h2>Add Authorized Asset</h2>
+
+
+        {% if message %}
+
+            {% if status == "success" %}
+
+                <p class="success">
+                    ● {{ message }}
+                </p>
+
+            {% else %}
+
+                <p class="error">
+                    ● {{ message }}
+                </p>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <form method="post" action="/assets">
+
+            <label>Asset Name</label>
+            <br>
+
+            <input
+                type="text"
+                name="asset_name"
+                placeholder="Web Server 01"
+                required
+            >
+
+            <br>
+
+
+            <label>Asset Type</label>
+            <br>
+
+            <select name="asset_type" required>
+
+                <option value="Server">
+                    Server
+                </option>
+
+                <option value="Web Application">
+                    Web Application
+                </option>
+
+                <option value="Network Device">
+                    Network Device
+                </option>
+
+                <option value="Cloud Asset">
+                    Cloud Asset
+                </option>
+
+            </select>
+
+            <br>
+
+
+            <label>IP Address or Hostname</label>
+            <br>
+
+            <input
+                type="text"
+                name="target"
+                placeholder="10.0.0.80"
+                required
+            >
+
+            <br>
+
+
+            <label>Authorization Confirmation</label>
+            <br>
+
+            <select name="authorized" required>
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="yes">
+                    I confirm this asset is authorized for security testing
+                </option>
+
+            </select>
+
+            <br>
+
+            <button type="submit">
+                Add Asset
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="panel">
+
+        <h2>Authorized Assets</h2>
+
+
+        {% if assets %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Asset Name</th>
+                <th>Type</th>
+                <th>Target</th>
+                <th>Status</th>
+            </tr>
+
+
+            {% for asset in assets %}
+
+            <tr>
+
+                <td>
+                    {{ asset.id }}
+                </td>
+
+                <td>
+                    {{ asset.name }}
+                </td>
+
+                <td>
+                    {{ asset.type }}
+                </td>
+
+                <td>
+                    {{ asset.target }}
+                </td>
+
+                <td class="authorized">
+                    ● {{ asset.status }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>No authorized assets have been added yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

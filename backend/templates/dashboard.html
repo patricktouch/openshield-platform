@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}OpenShield - Dashboard{% endblock %}
+
+{% block extra_css %}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(170px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.score-card,
+.metric-card {
+    background: #fff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.score-card {
+    max-width: 280px;
+    margin-top: 20px;
+}
+
+.metric-value,
+.score-value {
+    font-size: 36px;
+    font-weight: 700;
+    margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(170px, 1fr));
+    }
+}
+{% endblock %}
+
+{% block content %}
+<h1>Security Posture Dashboard</h1>
+
+<div class="score-card">
+    <h3>Security Score</h3>
+    <div class="score-value">{{ security_score }}/100</div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="metric-card">
+        <h3>Critical</h3>
+        <div class="metric-value">{{ critical }}</div>
+    </div>
+
+    <div class="metric-card">
+        <h3>High</h3>
+        <div class="metric-value">{{ high }}</div>
+    </div>
+
+    <div class="metric-card">
+        <h3>Medium</h3>
+        <div class="metric-value">{{ medium }}</div>
+    </div>
+
+    <div class="metric-card">
+        <h3>Low</h3>
+        <div class="metric-value">{{ low }}</div>
+    </div>
+</div>
+{% endblock %}

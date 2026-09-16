@@ -1,0 +1,62 @@
+{
+  "whole_file_sha256": "e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83",
+  "header_sha1": {
+    "stored": "36495292202ab222b6d431af4d2e22c695689a74",
+    "computed": "36495292202ab222b6d431af4d2e22c695689a74",
+    "match": true
+  },
+  "header_sha256": {
+    "stored": "e007d44c84c68081772eb0772a898f95d05aba9e39d384ad44ff74c99f95e13c",
+    "computed": "e007d44c84c68081772eb0772a898f95d05aba9e39d384ad44ff74c99f95e13c",
+    "match": true
+  },
+  "header_and_payload_md5": {
+    "stored": "9c2bdc383eabd053e9cf75b0e9bec689",
+    "computed": "9c2bdc383eabd053e9cf75b0e9bec689",
+    "match": true
+  },
+  "compressed_payload_sha256": {
+    "stored": "dce7b5c21ec1febd89785c112dc331bd34f1ede77b4df25383ba10c35c3cd65c",
+    "computed": "dce7b5c21ec1febd89785c112dc331bd34f1ede77b4df25383ba10c35c3cd65c",
+    "match": true
+  },
+  "uncompressed_payload_sha256": {
+    "stored": "067cd705c5b55095b0e26b809502faa50b44ff532015aeb1094b1e50f8844e3c",
+    "computed": "067cd705c5b55095b0e26b809502faa50b44ff532015aeb1094b1e50f8844e3c",
+    "match": true
+  },
+  "header_and_payload_size": {
+    "stored": 52346,
+    "computed": 52346,
+    "match": true
+  },
+  "uncompressed_payload_size": {
+    "stored": 1637556,
+    "computed": 1637556,
+    "match": true
+  },
+  "signature_tags_present": [
+    62,
+    269,
+    273,
+    1000,
+    1004,
+    1007,
+    1008
+  ],
+  "file_digest_algorithm_id": 8,
+  "header_file_entries": 88,
+  "archive_entries": 88,
+  "extra_archive_paths": [],
+  "regular_file_count": 74,
+  "directory_count": 13,
+  "symlink_count": 1,
+  "file_digest_mismatches": [],
+  "elf_files": [],
+  "pe_files": [],
+  "special_files": [],
+  "setuid_setgid_files": [],
+  "world_writable_files": [],
+  "mode_mismatches": [],
+  "size_mismatches": []
+}

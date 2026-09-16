@@ -1,0 +1,376 @@
+{
+  "source": "backend/main.py",
+  "sha256": "579893448f09ce3bbea24f5fcc156d56e14597d36a74d1ccbf17c99533b74961",
+  "lines": 4501,
+  "top_level_functions": [
+    {
+      "name": "get_db",
+      "first_line": 36,
+      "last_line": 40
+    },
+    {
+      "name": "init_db",
+      "first_line": 43,
+      "last_line": 161
+    },
+    {
+      "name": "startup",
+      "first_line": 165,
+      "last_line": 166
+    },
+    {
+      "name": "get_registered_scanners",
+      "first_line": 173,
+      "last_line": 189
+    },
+    {
+      "name": "get_scan_page_data",
+      "first_line": 192,
+      "last_line": 288
+    },
+    {
+      "name": "render_scans_page",
+      "first_line": 291,
+      "last_line": 303
+    },
+    {
+      "name": "store_nmap_services",
+      "first_line": 310,
+      "last_line": 368
+    },
+    {
+      "name": "store_nuclei_findings",
+      "first_line": 371,
+      "last_line": 424
+    },
+    {
+      "name": "store_linux_security_update_finding",
+      "first_line": 427,
+      "last_line": 518
+    },
+    {
+      "name": "dashboard",
+      "first_line": 526,
+      "last_line": 576
+    },
+    {
+      "name": "health",
+      "first_line": 580,
+      "last_line": 581
+    },
+    {
+      "name": "scanners_page",
+      "first_line": 589,
+      "last_line": 605
+    },
+    {
+      "name": "test_scanner",
+      "first_line": 609,
+      "last_line": 723
+    },
+    {
+      "name": "assets_page",
+      "first_line": 731,
+      "last_line": 750
+    },
+    {
+      "name": "add_asset",
+      "first_line": 754,
+      "last_line": 812
+    },
+    {
+      "name": "guided_assessment_page",
+      "first_line": 818,
+      "last_line": 846
+    },
+    {
+      "name": "nmap_tool_page",
+      "first_line": 865,
+      "last_line": 897
+    },
+    {
+      "name": "nuclei_tool_page",
+      "first_line": 902,
+      "last_line": 952
+    },
+    {
+      "name": "dirb_tool_page",
+      "first_line": 955,
+      "last_line": 987
+    },
+    {
+      "name": "whatweb_tool_page",
+      "first_line": 990,
+      "last_line": 1020
+    },
+    {
+      "name": "run_cis_aligned_linux_checks",
+      "first_line": 1030,
+      "last_line": 1303
+    },
+    {
+      "name": "cis_linux_tool_page",
+      "first_line": 1312,
+      "last_line": 1370
+    },
+    {
+      "name": "executive_report",
+      "first_line": 1375,
+      "last_line": 1638
+    },
+    {
+      "name": "run_cis_linux_assessment",
+      "first_line": 1651,
+      "last_line": 1921
+    },
+    {
+      "name": "build_asset_context",
+      "first_line": 1928,
+      "last_line": 1998
+    },
+    {
+      "name": "get_genai_assessment_plan",
+      "first_line": 2057,
+      "last_line": 2123
+    },
+    {
+      "name": "validate_guided_assessment_plan",
+      "first_line": 2130,
+      "last_line": 2140
+    },
+    {
+      "name": "guided_assessment",
+      "first_line": 2143,
+      "last_line": 2294
+    },
+    {
+      "name": "normalize_windows_agent_findings",
+      "first_line": 2298,
+      "last_line": 2556
+    },
+    {
+      "name": "receive_windows_agent_report",
+      "first_line": 2558,
+      "last_line": 2726
+    },
+    {
+      "name": "run_nuclei_tool",
+      "first_line": 2730,
+      "last_line": 3059
+    },
+    {
+      "name": "run_nmap_tool",
+      "first_line": 3063,
+      "last_line": 3333
+    },
+    {
+      "name": "run_dirb_tool",
+      "first_line": 3339,
+      "last_line": 3579
+    },
+    {
+      "name": "scans_page",
+      "first_line": 3587,
+      "last_line": 3588
+    },
+    {
+      "name": "run_scan",
+      "first_line": 3592,
+      "last_line": 4075
+    },
+    {
+      "name": "findings_page",
+      "first_line": 4083,
+      "last_line": 4139
+    },
+    {
+      "name": "finding_detail",
+      "first_line": 4143,
+      "last_line": 4182
+    },
+    {
+      "name": "scan_detail",
+      "first_line": 4190,
+      "last_line": 4333
+    },
+    {
+      "name": "auth_profiles_page",
+      "first_line": 4341,
+      "last_line": 4377
+    },
+    {
+      "name": "add_auth_profile",
+      "first_line": 4381,
+      "last_line": 4484
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "function": "dashboard",
+      "line": 526
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "function": "health",
+      "line": 580
+    },
+    {
+      "method": "GET",
+      "path": "/scanners",
+      "function": "scanners_page",
+      "line": 589
+    },
+    {
+      "method": "POST",
+      "path": "/scanners",
+      "function": "test_scanner",
+      "line": 609
+    },
+    {
+      "method": "GET",
+      "path": "/assets",
+      "function": "assets_page",
+      "line": 731
+    },
+    {
+      "method": "POST",
+      "path": "/assets",
+      "function": "add_asset",
+      "line": 754
+    },
+    {
+      "method": "GET",
+      "path": "/tools/guided-assessment",
+      "function": "guided_assessment_page",
+      "line": 818
+    },
+    {
+      "method": "GET",
+      "path": "/tools/nmap",
+      "function": "nmap_tool_page",
+      "line": 865
+    },
+    {
+      "method": "GET",
+      "path": "/tools/nuclei",
+      "function": "nuclei_tool_page",
+      "line": 902
+    },
+    {
+      "method": "GET",
+      "path": "/tools/dirb",
+      "function": "dirb_tool_page",
+      "line": 955
+    },
+    {
+      "method": "GET",
+      "path": "/tools/whatweb",
+      "function": "whatweb_tool_page",
+      "line": 990
+    },
+    {
+      "method": "GET",
+      "path": "/tools/cis-linux",
+      "function": "cis_linux_tool_page",
+      "line": 1312
+    },
+    {
+      "method": "GET",
+      "path": "/reports/executive",
+      "function": "executive_report",
+      "line": 1375
+    },
+    {
+      "method": "POST",
+      "path": "/tools/cis-linux/run",
+      "function": "run_cis_linux_assessment",
+      "line": 1651
+    },
+    {
+      "method": "POST",
+      "path": "/api/genai/guided-assessment",
+      "function": "guided_assessment",
+      "line": 2143
+    },
+    {
+      "method": "POST",
+      "path": "/api/agents/windows/report",
+      "function": "receive_windows_agent_report",
+      "line": 2558
+    },
+    {
+      "method": "POST",
+      "path": "/tools/nuclei/run",
+      "function": "run_nuclei_tool",
+      "line": 2730
+    },
+    {
+      "method": "POST",
+      "path": "/tools/nmap/run",
+      "function": "run_nmap_tool",
+      "line": 3063
+    },
+    {
+      "method": "POST",
+      "path": "/tools/dirb/run",
+      "function": "run_dirb_tool",
+      "line": 3339
+    },
+    {
+      "method": "GET",
+      "path": "/scans",
+      "function": "scans_page",
+      "line": 3587
+    },
+    {
+      "method": "POST",
+      "path": "/scans",
+      "function": "run_scan",
+      "line": 3592
+    },
+    {
+      "method": "GET",
+      "path": "/findings",
+      "function": "findings_page",
+      "line": 4083
+    },
+    {
+      "method": "GET",
+      "path": "/findings/{finding_id}",
+      "function": "finding_detail",
+      "line": 4143
+    },
+    {
+      "method": "GET",
+      "path": "/scans/{scan_id}",
+      "function": "scan_detail",
+      "line": 4190
+    },
+    {
+      "method": "GET",
+      "path": "/auth-profiles",
+      "function": "auth_profiles_page",
+      "line": 4341
+    },
+    {
+      "method": "POST",
+      "path": "/auth-profiles",
+      "function": "add_auth_profile",
+      "line": 4381
+    }
+  ],
+  "schema_created_tables": [
+    "assets",
+    "scanners",
+    "scans",
+    "scan_results",
+    "discovered_services",
+    "findings",
+    "authentication_profiles",
+    "credential_profiles"
+  ],
+  "method": "AST parsing and literal text inspection only. No application import or function execution."
+}

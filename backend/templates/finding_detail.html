@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>OpenShield - Finding Details</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .finding-card {
+            max-width: 900px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .critical {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .high {
+            color: red;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .low {
+            color: green;
+            font-weight: bold;
+        }
+
+        .description {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Security Finding Details</h1>
+
+<div class="finding-card">
+
+    <div class="field">
+        <div class="label">Finding</div>
+        {{ finding.title }}
+    </div>
+
+    <div class="field">
+        <div class="label">Severity</div>
+
+        <span class="{{ finding.severity | lower }}">
+            {{ finding.severity }}
+        </span>
+    </div>
+
+    <div class="field">
+        <div class="label">Asset</div>
+        {{ finding.asset_name }}
+    </div>
+
+    <div class="field">
+        <div class="label">Target</div>
+        {{ finding.target }}
+    </div>
+
+    <div class="field">
+        <div class="label">Tool</div>
+        {{ finding.tool }}
+    </div>
+
+    <div class="field">
+        <div class="label">Nuclei Template ID</div>
+        {{ finding.template_id }}
+    </div>
+
+    <div class="field">
+        <div class="label">Matched At</div>
+        {{ finding.matched_at }}
+    </div>
+
+    <div class="field">
+        <div class="label">Scan ID</div>
+        {{ finding.scan_id }}
+    </div>
+
+    <div class="field">
+        <div class="label">Detected</div>
+        {{ finding.created_at }}
+    </div>
+
+    <div class="field">
+        <div class="label">Description</div>
+
+        <div class="description">
+            {{ finding.description or "No description available." }}
+        </div>
+    </div>
+
+    <div class="field">
+        <div class="label">Reference</div>
+
+        {% if finding.reference %}
+            {{ finding.reference }}
+        {% else %}
+            No reference available.
+        {% endif %}
+    </div>
+
+</div>
+
+<br>
+
+<a href="/findings">← Back to Findings</a>
+
+<br><br>
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

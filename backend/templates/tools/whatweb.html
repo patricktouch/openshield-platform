@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}OpenShield - WhatWeb Scanner{% endblock %}
+
+{% block extra_css %}
+
+.tool-panel {
+    max-width: 760px;
+    background: #ffffff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+}
+
+.option-group {
+    margin-top: 12px;
+}
+
+.option-group label {
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+button {
+    padding: 11px 22px;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.info-box {
+    margin-top: 24px;
+    padding: 16px;
+    background: #f5f7fa;
+    border-left: 4px solid #6b7280;
+}
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>WhatWeb Technology Discovery</h1>
+
+<p>
+    Identify web technologies, web servers, frameworks,
+    content management systems, libraries, and other
+    technologies running on an authorized asset.
+</p>
+
+
+<div class="tool-panel">
+
+    <form method="post" action="/tools/whatweb/run">
+
+        <!-- ==================================================
+             Authorized Asset
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label>Authorized Asset</label>
+
+            <select name="asset_id" required>
+
+                {% for asset in assets %}
+
+                <option value="{{ asset.id }}">
+                    {{ asset.name }} - {{ asset.target }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Kali Scanner
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label>Kali Scanner</label>
+
+            <select name="scanner_id" required>
+
+                {% for scanner in scanners %}
+
+                <option value="{{ scanner.id }}">
+                    {{ scanner.name }} - {{ scanner.ip_address }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Protocol
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label>Web Protocol</label>
+
+            <select name="protocol" required>
+
+                <option value="http">
+                    HTTP
+                </option>
+
+                <option value="https">
+                    HTTPS
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Port
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label>Web Port</label>
+
+            <input
+                type="number"
+                name="port"
+                min="1"
+                max="65535"
+                placeholder="80"
+            >
+
+            <small>
+                Leave blank to use the standard HTTP/HTTPS port.
+                Examples: 80, 443, 8080, 8443.
+            </small>
+
+        </div>
+
+
+        <!-- ==================================================
+             WhatWeb Aggression Level
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label>Scan Intensity</label>
+
+            <select name="aggression" required>
+
+                <option value="stealthy">
+                    Stealthy
+                </option>
+
+                <option value="aggressive">
+                    Aggressive
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================================
+             Options
+             ================================================== -->
+
+        <div class="form-row">
+
+            <label>Scan Options</label>
+
+            <div class="option-group">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="follow_redirects"
+                        value="yes"
+                        checked
+                    >
+                    Follow HTTP redirects
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             Submit
+             ================================================== -->
+
+        <button type="submit">
+            Start WhatWeb Scan
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="info-box">
+
+    <strong>Current scope:</strong>
+
+    WhatWeb is used for technology discovery and web
+    fingerprinting against authorized OpenShield assets.
+
+    <br><br>
+
+    The target address is obtained from the OpenShield
+    asset database. Arbitrary target addresses and arbitrary
+    WhatWeb command-line arguments are not accepted.
+
+</div>
+
+{% endblock %}

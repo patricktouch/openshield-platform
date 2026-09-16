@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>OpenShield - Scan Details</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            max-width: 1000px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        pre {
+            background: #111;
+            color: #eee;
+            padding: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .critical {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .high {
+            color: red;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .low {
+            color: green;
+            font-weight: bold;
+        }
+
+        .completed {
+            color: green;
+            font-weight: bold;
+        }
+
+        .failed {
+            color: red;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Security Scan Details</h1>
+
+
+<div class="card">
+
+    <h2>Scan Information</h2>
+
+    <div class="field">
+        <span class="label">Scan ID:</span>
+        {{ scan.id }}
+    </div>
+
+    <div class="field">
+        <span class="label">Asset:</span>
+        {{ scan.asset_name }}
+    </div>
+
+    <div class="field">
+        <span class="label">Target:</span>
+        {{ scan.target }}
+    </div>
+
+    <div class="field">
+        <span class="label">Scanner:</span>
+        {{ scan.scanner_name }}
+    </div>
+
+    <div class="field">
+        <span class="label">Scanner IP:</span>
+        {{ scan.scanner_ip }}
+    </div>
+
+    <div class="field">
+        <span class="label">Profile:</span>
+        {{ scan.profile }}
+    </div>
+
+    <div class="field">
+        <span class="label">Status:</span>
+
+        {% if scan.status == "Completed" %}
+            <span class="completed">
+                {{ scan.status }}
+            </span>
+        {% elif scan.status == "Failed" %}
+            <span class="failed">
+                {{ scan.status }}
+            </span>
+        {% else %}
+            {{ scan.status }}
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <span class="label">Started:</span>
+        {{ scan.started_at }}
+    </div>
+
+    <div class="field">
+        <span class="label">Completed:</span>
+        {{ scan.completed_at }}
+    </div>
+
+</div>
+
+{% if compliance_assessment %}
+
+<div class="card">
+
+    <h2>CIS-Aligned Linux Configuration Assessment</h2>
+
+    <div class="field">
+        <span class="label">Framework:</span>
+        {{ compliance_assessment.framework }}
+    </div>
+
+    <div class="field">
+        <span class="label">Benchmark:</span>
+        {{ compliance_assessment.benchmark }}
+    </div>
+
+    <div class="field">
+        <span class="label">Benchmark Level:</span>
+        {{ compliance_assessment.benchmark_level }}
+    </div>
+
+    <div class="field">
+        <span class="label">Assessment Scope:</span>
+        {{ compliance_assessment.assessment_scope }}
+    </div>
+
+    <div class="field">
+        <span class="label">Compliance Score:</span>
+        <strong>{{ "%.1f"|format(compliance_assessment.score) }}%</strong>
+    </div>
+
+    <h3>Assessment Summary</h3>
+
+    <table>
+        <tr>
+            <th>Total Checks</th>
+            <th>Passed</th>
+            <th>Failed</th>
+            <th>Not Applicable</th>
+            <th>Errors</th>
+        </tr>
+
+        <tr>
+            <td>{{ compliance_assessment.total_checks }}</td>
+            <td style="color: green; font-weight: bold;">
+                {{ compliance_assessment.passed_checks }}
+            </td>
+            <td style="color: red; font-weight: bold;">
+                {{ compliance_assessment.failed_checks }}
+            </td>
+            <td>
+                {{ compliance_assessment.not_applicable_checks }}
+            </td>
+            <td style="color: orange; font-weight: bold;">
+                {{ compliance_assessment.error_checks }}
+            </td>
+        </tr>
+    </table>
+
+    <h3>CIS-Aligned Controls</h3>
+
+    {% if compliance_results %}
+
+    <table>
+        <tr>
+            <th>Control</th>
+            <th>Status</th>
+            <th>Severity</th>
+            <th>Description</th>
+            <th>Evidence</th>
+            <th>Remediation</th>
+        </tr>
+
+        {% for control in compliance_results %}
+
+        <tr>
+            <td>
+                <strong>{{ control.control_id }}</strong>
+            </td>
+
+            <td>
+                {% if control.status == "PASS" %}
+                    <span style="color: green; font-weight: bold;">
+                        PASS
+                    </span>
+                {% elif control.status == "FAIL" %}
+                    <span style="color: red; font-weight: bold;">
+                        FAIL
+                    </span>
+                {% elif control.status == "ERROR" %}
+                    <span style="color: orange; font-weight: bold;">
+                        ERROR
+                    </span>
+                {% else %}
+                    {{ control.status }}
+                {% endif %}
+            </td>
+
+            <td class="{{ control.severity | lower }}">
+                {{ control.severity }}
+            </td>
+
+            <td>
+                {{ control.title }}
+            </td>
+
+            <td>
+                {{ control.evidence }}
+            </td>
+
+            <td>
+                {{ control.remediation }}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No compliance control results are available.</p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+<div class="card">
+
+    <h2>Scanner Result</h2>
+
+    {% if result %}
+
+        <div class="field">
+            <span class="label">Tool:</span>
+            {{ result.tool }}
+        </div>
+
+        <div class="field">
+            <span class="label">Exit Code:</span>
+            {{ result.exit_code }}
+        </div>
+
+        <div class="field">
+            <span class="label">Command:</span>
+            {{ result.command }}
+        </div>
+
+    {% else %}
+
+        <p>No scanner result is stored for this scan.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="card">
+
+    <h2>Discovered Services</h2>
+
+    {% if services %}
+
+    <table>
+
+        <tr>
+            <th>Port</th>
+            <th>Protocol</th>
+            <th>State</th>
+            <th>Service</th>
+            <th>Product</th>
+            <th>Version</th>
+        </tr>
+
+        {% for service in services %}
+
+        <tr>
+            <td>{{ service.port }}</td>
+            <td>{{ service.protocol }}</td>
+            <td>{{ service.state }}</td>
+            <td>{{ service.service }}</td>
+            <td>{{ service.product }}</td>
+            <td>{{ service.version }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No discovered services are associated with this scan.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="card">
+
+    <h2>Findings</h2>
+
+    {% if findings %}
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Template ID</th>
+            <th>Matched At</th>
+        </tr>
+
+        {% for finding in findings %}
+
+        <tr>
+
+            <td>{{ finding.id }}</td>
+
+            <td>
+                <a href="/findings/{{ finding.id }}">
+                    {{ finding.title }}
+                </a>
+            </td>
+
+            <td class="{{ finding.severity | lower }}">
+                {{ finding.severity }}
+            </td>
+
+            <td>{{ finding.template_id }}</td>
+
+            <td>{{ finding.matched_at }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No vulnerability findings are associated with this scan.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="card">
+
+    <h2>Raw Scanner Output</h2>
+
+    {% if result and result.raw_output %}
+
+        <pre>{{ result.raw_output }}</pre>
+
+    {% else %}
+
+        <p>No raw scanner output is available.</p>
+
+    {% endif %}
+
+</div>
+
+
+<a href="/scans">← Back to Scans</a>
+
+<br><br>
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+
+</html>

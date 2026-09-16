@@ -1,0 +1,308 @@
+[
+  {
+    "rpm_path": "/opt/openshield/backend/OpenShield_main_clean.py",
+    "sha256": "f0ae528a3d015b1fbaf3978e61f6f1600bdd651c33a0bcb2f1c944eb2b2021d4",
+    "size_bytes": 45838,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/backupmainpy/main.py.090726",
+    "sha256": "f19f6b3c61d784d739bed007dd9501c7832563527d796463c31f76e7347e06f6",
+    "size_bytes": 97189,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/backupmainpy/main.py.091226",
+    "sha256": "a21563304dcb91ef28e25dcb554635e5a70dc3e62915afaf3acf5591363a72bc",
+    "size_bytes": 110583,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/backupmainpy/main.py.8-30-2026",
+    "sha256": "deb35cda393dd65ee5d791d5daf51aa33fd4f74bfb51c3db59ac186f7fa26f48",
+    "size_bytes": 64644,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.090626",
+    "sha256": "41b4d5cc1bda89fb8de395c3f30f2a614f095280e1dd528fa067cb087d38899d",
+    "size_bytes": 89053,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.10",
+    "sha256": "93ae62e771164af8626e7f544106d901b258d4369cfdc7785ebc94620e78832b",
+    "size_bytes": 34825,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.11",
+    "sha256": "93a1a6cd7d88339879df6da2b88dec44a731a4ec994314bc8717d46c3a1085d9",
+    "size_bytes": 41805,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.12",
+    "sha256": "dc9e2ae6015e53f1fee2efb5c72f37b3d82986ead2b2583477a50978fb6e7af6",
+    "size_bytes": 43420,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.13",
+    "sha256": "1013e2741840bc87f60c5951e1e8750c4c16ac73e3796e5a4e4932deac12a4ea",
+    "size_bytes": 50582,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.14",
+    "sha256": "1013e2741840bc87f60c5951e1e8750c4c16ac73e3796e5a4e4932deac12a4ea",
+    "size_bytes": 50582,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.15",
+    "sha256": "8e62d65984d52ac417a6f390e59bc61b7d91960784c9f4f1fe96c96e711033a2",
+    "size_bytes": 53870,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.16",
+    "sha256": "cb8abe11ac88e9fb76d4322dbfb5bbc1b870d7b81c7512a6f2816c72a8dc34ac",
+    "size_bytes": 63946,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.2",
+    "sha256": "1b2fa3daabac1be98d785586eaf8199d56b6696c5474e7eeb93e2658e0b47044",
+    "size_bytes": 7518,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.3",
+    "sha256": "7afd38b096e3369dbf4d38b67b21b25f2a00aad98b96700444f50ff479fd9c8a",
+    "size_bytes": 7960,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.4",
+    "sha256": "6b773bfad12dc91e392f063cd40668531427a45fc4ea023ee18ef0afe4c7aa2f",
+    "size_bytes": 9275,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.5",
+    "sha256": "04fd35070a8fd4d6dc26d92084af5f28296d9713ec75408cd635f27a64a1c007",
+    "size_bytes": 10439,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.6",
+    "sha256": "bd93962507e94dae813ffbec1782958b1c3a92b10c69e0117d4b7358f9fadf64",
+    "size_bytes": 17318,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.7",
+    "sha256": "1259ac244a4fe0861df42d0b5ef966d73fb9499cfa16dcd4c37cd711bf8007f9",
+    "size_bytes": 18906,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.8",
+    "sha256": "b9746c660dd42f49c9f0f6abfc2e1293c74b4bdeaa3485a44dac8ca686d3b3c8",
+    "size_bytes": 24047,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.9",
+    "sha256": "fdc07955bcc5639ff981cd0192bff50f6abd77bee4b03b1b60e91b9ac6e9b7d1",
+    "size_bytes": 30349,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.backup-20260815",
+    "sha256": "4cceca2f10976b37de0d5a25b4326fb7e50861f6f2524c119247e2cfc1866eac",
+    "size_bytes": 25118,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.backup-before-sqlite",
+    "sha256": "42f2a1a88fa6d67a73f3904b29dcdebff1dfc25b0290c9d1f8fb8cf2d24b8868",
+    "size_bytes": 4827,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.backup-before-sqlite-1",
+    "sha256": "0d2393ad0a6c932777bc55d11cfe7a54879310ee86f88c6bf2f1b461d0064228",
+    "size_bytes": 5467,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.before-black",
+    "sha256": "c8bffa96704c105c730a4383752e450e64a6bc90937395b226ebb2b4c42ba181",
+    "size_bytes": 38552,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.before-cis-helper",
+    "sha256": "b3d33b64945fcc25d468770ca6be16cd2049ba395425f32ccd362c7f62fb3581",
+    "size_bytes": 66528,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.before-dirb",
+    "sha256": "b4657575cc79b0bf4f88f625719d3dc1d2251dfe2b8017a67922028b8839f711",
+    "size_bytes": 82142,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.before-format.8.15",
+    "sha256": "c8bffa96704c105c730a4383752e450e64a6bc90937395b226ebb2b4c42ba181",
+    "size_bytes": 38552,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.before-nuclei-run",
+    "sha256": "aa2a2f3e908de14796467a9e8d9f7f43f245b0ab85a2b5d89e0f63f9c23c39f8",
+    "size_bytes": 55232,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main.py.nmap-working",
+    "sha256": "8e62d65984d52ac417a6f390e59bc61b7d91960784c9f4f1fe96c96e711033a2",
+    "size_bytes": 53870,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/main_clean.py",
+    "sha256": "1259ac244a4fe0861df42d0b5ef966d73fb9499cfa16dcd4c37cd711bf8007f9",
+    "size_bytes": 18906,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/base.html.1",
+    "sha256": "6b6e373facb55193df80b84d3fac0bd3b91d6169343b98f4e3744f39ed559474",
+    "size_bytes": 12340,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/base.html.8-30-2026",
+    "sha256": "a1398bcb8431771742d88950d6076f1e721224a02f3624c248011b9cdc0906b4",
+    "size_bytes": 12315,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/base.html.before-dirb",
+    "sha256": "6cbe7f78d708e4ab20ee256795b6166f499d86287e82bbd2f6a967a72e7ef881",
+    "size_bytes": 12426,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/base.html.nmap-working",
+    "sha256": "6b6e373facb55193df80b84d3fac0bd3b91d6169343b98f4e3744f39ed559474",
+    "size_bytes": 12340,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/dashboard.html.before-menu",
+    "sha256": "5301be8f939d5e56a839e02fe703537eb6523aecdae0aef23a8e77e11fd52d90",
+    "size_bytes": 1403,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/findings.html.before-menu",
+    "sha256": "1241872b6e757f77b7c1498284612559e83e7dc35a0e53aa14b0dc8cabdde542",
+    "size_bytes": 2449,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scanners.html.old",
+    "sha256": "fa5fb79ad6309c510e3fe015b7c5090554cc54b89df8228c8e56d146498e809a",
+    "size_bytes": 3078,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scanners.html.old.1",
+    "sha256": "fa5fb79ad6309c510e3fe015b7c5090554cc54b89df8228c8e56d146498e809a",
+    "size_bytes": 3078,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scanners.html.old.2",
+    "sha256": "4c94674c4eae91573e7ebf0327ba06b25f73bf2c99422dfb00f3155a51164031",
+    "size_bytes": 4109,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scanners.html.old.4",
+    "sha256": "6115a2461ab52cf881b3e6b5c24243069983b84a30811b67e97e5749ad94ecf4",
+    "size_bytes": 4629,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scans.html.1",
+    "sha256": "eeb271cd1b47a5dbfa5f6ce1d3bc096e353e259e221f0504e52c20e35ff9fba1",
+    "size_bytes": 2949,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scans.html.3",
+    "sha256": "9add2f09ffdd9d454d84aac9d2fb78c181d8002c25760dba90ffaaa7eb898211",
+    "size_bytes": 5108,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scans.html.backup",
+    "sha256": "9add2f09ffdd9d454d84aac9d2fb78c181d8002c25760dba90ffaaa7eb898211",
+    "size_bytes": 5108,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scans.html.before-credentialed-linux",
+    "sha256": "eee4b6dd4e8196d496491e3420eaa7e6bd2c1d25abf1a917821bb6f15996bffc",
+    "size_bytes": 4333,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/scans.html.before-menu",
+    "sha256": "3349bf2da70786d9d392ff1dd2d4b2b7b9c36e48949dbb51c63c38fdaca26a29",
+    "size_bytes": 4790,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/tools/nmap.html.nmap-working",
+    "sha256": "13e68d7d4bb073acb362e24b600e103af8d164fc583600dec6620bcf92f27ac7",
+    "size_bytes": 3271,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/1",
+    "sha256": "3f6e9beeb9aaaea2b02b2f14dc795ef341b634cd86ee716c66335bb1b581b4e4",
+    "size_bytes": 50304,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/1.main.py",
+    "sha256": "326a9a43634155d1825b9ef451a93aba2cc1d2ee8c480c4320431574eaf8e422",
+    "size_bytes": 2544,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/2.main.py",
+    "sha256": "8ccf4ba0e1c295e3234ae0720bfd7979bd459777ecf2971cc5d6944016edcfce",
+    "size_bytes": 3515,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/check",
+    "sha256": "1a294c2a3a01733e7cdc4dfcae3770b3282c1a377c73286231cbeb21558bdf35",
+    "size_bytes": 223,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  },
+  {
+    "rpm_path": "/opt/openshield/backend/templates/1.scanners.html",
+    "sha256": "826ba46611a4174d2509d00d40e894c288dae1200b6268589b31c96eb6ac67da",
+    "size_bytes": 1282,
+    "reason": "Backup/development candidate; retained in unchanged original RPM, not in active source tree. Human review can recover a specific file later."
+  }
+]

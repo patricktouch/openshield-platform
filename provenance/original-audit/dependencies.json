@@ -1,0 +1,116 @@
+{
+  "requires": [
+    {
+      "name": "/bin/sh",
+      "operator": "",
+      "version": "",
+      "flags": 768,
+      "phase": "pre"
+    },
+    {
+      "name": "/bin/sh",
+      "operator": "",
+      "version": "",
+      "flags": 1280,
+      "phase": "post"
+    },
+    {
+      "name": "/bin/sh",
+      "operator": "",
+      "version": "",
+      "flags": 2304,
+      "phase": "preun"
+    },
+    {
+      "name": "/bin/sh",
+      "operator": "",
+      "version": "",
+      "flags": 4352,
+      "phase": "postun"
+    },
+    {
+      "name": "/usr/bin/bash",
+      "operator": "",
+      "version": "",
+      "flags": 16384
+    },
+    {
+      "name": "config(openshield-server)",
+      "operator": "=",
+      "version": "1.0.0-1.el10",
+      "flags": 268435464
+    },
+    {
+      "name": "openssl",
+      "operator": "",
+      "version": "",
+      "flags": 0
+    },
+    {
+      "name": "python3",
+      "operator": "",
+      "version": "",
+      "flags": 0
+    },
+    {
+      "name": "python3-pip",
+      "operator": "",
+      "version": "",
+      "flags": 0
+    },
+    {
+      "name": "rpmlib(CompressedFileNames)",
+      "operator": "<=",
+      "version": "3.0.4-1",
+      "flags": 16777226
+    },
+    {
+      "name": "rpmlib(FileDigests)",
+      "operator": "<=",
+      "version": "4.6.0-1",
+      "flags": 16777226
+    },
+    {
+      "name": "rpmlib(PayloadFilesHavePrefix)",
+      "operator": "<=",
+      "version": "4.0-1",
+      "flags": 16777226
+    },
+    {
+      "name": "rpmlib(PayloadIsZstd)",
+      "operator": "<=",
+      "version": "5.4.18-1",
+      "flags": 16777226
+    },
+    {
+      "name": "systemd",
+      "operator": "",
+      "version": "",
+      "flags": 0
+    }
+  ],
+  "provides": [
+    [
+      "config(openshield-server)",
+      "1.0.0-1.el10",
+      268435464
+    ],
+    [
+      "openshield-server",
+      "1.0.0-1.el10",
+      8
+    ]
+  ],
+  "recommends": [
+    [
+      "group(openshield)",
+      "",
+      4608
+    ],
+    [
+      "user(openshield)",
+      "",
+      4608
+    ]
+  ]
+}

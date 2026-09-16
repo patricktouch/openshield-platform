@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenShield Security Assessment Platform
+After=network.target
+
+[Service]
+Type=simple
+User=openshield
+Group=openshield
+WorkingDirectory=/opt/openshield/backend
+EnvironmentFile=/etc/openshield/openshield.env
+ExecStart=/usr/bin/python3 -m uvicorn main:app --host 0.0.0.0 --port 8443
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

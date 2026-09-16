@@ -1,0 +1,99 @@
+#!/usr/bin/bash
+
+set -e
+
+CONFIG_DIR="/etc/openshield"
+CONFIG_FILE="${CONFIG_DIR}/openshield.env"
+
+echo
+echo "========================================"
+echo "        OpenShield Initial Setup"
+echo "========================================"
+echo
+
+mkdir -p "$CONFIG_DIR"
+
+echo "Select GenAI Provider:"
+echo "1) Gemini"
+echo "2) OpenAI"
+echo "3) None"
+echo
+
+read -r -p "Selection [1]: " PROVIDER_SELECTION
+PROVIDER_SELECTION=${PROVIDER_SELECTION:-1}
+
+case "$PROVIDER_SELECTION" in
+
+    1)
+        PROVIDER="gemini"
+
+        read -r -s -p "Enter Gemini API Key: " GEMINI_KEY
+        echo
+
+        OPENAI_KEY=""
+        ;;
+
+    2)
+        PROVIDER="openai"
+
+        read -r -s -p "Enter OpenAI API Key: " OPENAI_KEY
+        echo
+
+        GEMINI_KEY=""
+        ;;
+
+    3)
+        PROVIDER="none"
+        GEMINI_KEY=""
+        OPENAI_KEY=""
+        ;;
+
+    *)
+        echo "Invalid selection."
+        exit 1
+        ;;
+esac
+
+echo
+echo "Generating Windows Agent authentication token..."
+
+WINDOWS_TOKEN=$(openssl rand -hex 32)
+
+cat > "$CONFIG_FILE" <<EOC
+OPENSHIELD_GENAI_PROVIDER=${PROVIDER}
+GEMINI_API_KEY=${GEMINI_KEY}
+OPENAI_API_KEY=${OPENAI_KEY}
+OPENSHIELD_WINDOWS_AGENT_TOKEN=${WINDOWS_TOKEN}
+EOC
+
+chmod 600 "$CONFIG_FILE"
+chown root:root "$CONFIG_FILE"
+
+mkdir -p /var/lib/openshield
+
+chown -R openshield:openshield \
+    /var/lib/openshield
+
+systemctl daemon-reload
+
+systemctl enable openshield
+
+systemctl restart openshield
+
+echo
+echo "========================================"
+echo " OpenShield configuration completed"
+echo "========================================"
+echo
+
+echo "Windows Agent Token:"
+echo
+echo "$WINDOWS_TOKEN"
+echo
+echo "Store this token for Windows agent enrollment."
+echo
+
+echo "OpenShield service status:"
+systemctl --no-pager --full status openshield || true
+
+echo

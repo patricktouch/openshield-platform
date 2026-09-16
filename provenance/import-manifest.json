@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "status": "recovered-unvalidated",
+  "original_rpm": "openshield-server-1.0.0-1.el10.noarch.rpm",
+  "original_rpm_sha256": "e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83",
+  "regular_files_in_rpm": 74,
+  "files_recovered": 23,
+  "backup_development_files_excluded": 51,
+  "file_contents_changed": false,
+  "package_code_executed": false,
+  "metadata_note": "Repository permissions are 0644; symlinks and install-time directories were not recreated. This is not an install layout.",
+  "baseline_verification_note": "Verify these hashes at the import baseline. Keep this manifest unchanged after later source fixes; Git history then explains changes.",
+  "files": [
+    {
+      "rpm_path": "/etc/openshield/openshield.env.example",
+      "repository_path": "config/openshield.env.example",
+      "sha256": "69eff6cff488c5e965b997a4f7a757f17d79b0e0936c4dd508039ca58ca6bf56",
+      "size_bytes": 354,
+      "role": "original example configuration, no live credentials",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/agents/windows/openshield-agent.ps1",
+      "repository_path": "agents/windows/openshield-agent.ps1",
+      "sha256": "ecf527f0e4d69fab940fe2fea63f4dde9d7f904f741c9e46608cb35d1300f43f",
+      "size_bytes": 2392,
+      "role": "incomplete Windows bootstrap source",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/main.py",
+      "repository_path": "backend/main.py",
+      "sha256": "579893448f09ce3bbea24f5fcc156d56e14597d36a74d1ccbf17c99533b74961",
+      "size_bytes": 121875,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/openshield.service",
+      "repository_path": "provenance/alternate-openshield.service.txt",
+      "sha256": "29c491830dfeee8148069318d0193b0ceb7f3c8ae3f07656659a88afbc844fb6",
+      "size_bytes": 326,
+      "role": "conflicting alternate service, evidence only",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/requirements.txt",
+      "repository_path": "backend/requirements.txt",
+      "sha256": "f5d1559f6eb98842ff24aeb0bdccbfe2c89f151799b43b7e059349687aada9f8",
+      "size_bytes": 62,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/assets.html",
+      "repository_path": "backend/templates/assets.html",
+      "sha256": "24c0f3d96b46401430df1303b7f82a917b323c8ea2e426e7f1a98e110f599959",
+      "size_bytes": 5054,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/auth_profiles.html",
+      "repository_path": "backend/templates/auth_profiles.html",
+      "sha256": "b6e724bc5938b5b2a9b819c9a01526c197574965bc2e1a0fa4abf3b484fb669b",
+      "size_bytes": 2964,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/base.html",
+      "repository_path": "backend/templates/base.html",
+      "sha256": "759acd63030805f12e20abc541b12370d22224a180108af2ecd9e8f582e839d8",
+      "size_bytes": 12546,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/dashboard.html",
+      "repository_path": "backend/templates/dashboard.html",
+      "sha256": "5301be8f939d5e56a839e02fe703537eb6523aecdae0aef23a8e77e11fd52d90",
+      "size_bytes": 1403,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/finding_detail.html",
+      "repository_path": "backend/templates/finding_detail.html",
+      "sha256": "3a4b9a7dc054c414eecf7ab5e9b0db114a5e1058b8abe901f9b3d60acccd19cb",
+      "size_bytes": 2702,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/findings.html",
+      "repository_path": "backend/templates/findings.html",
+      "sha256": "1241872b6e757f77b7c1498284612559e83e7dc35a0e53aa14b0dc8cabdde542",
+      "size_bytes": 2449,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/reports/executive.html",
+      "repository_path": "backend/templates/reports/executive.html",
+      "sha256": "071d87fc2e72dd07c33ca8ec109b0dac09833e8530eb61e9ef964f7f749531fd",
+      "size_bytes": 9043,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/scan_detail.html",
+      "repository_path": "backend/templates/scan_detail.html",
+      "sha256": "a2a9a741bab662b3221ac24d2d09137bac4887701850d6b91535a8b5642acf53",
+      "size_bytes": 8653,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/scanners.html",
+      "repository_path": "backend/templates/scanners.html",
+      "sha256": "a8998e13a6b179e8e62c3a629ca515d8c3c3d351155f03bc95268fe4643521d0",
+      "size_bytes": 3890,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/scans.html",
+      "repository_path": "backend/templates/scans.html",
+      "sha256": "3349bf2da70786d9d392ff1dd2d4b2b7b9c36e48949dbb51c63c38fdaca26a29",
+      "size_bytes": 4790,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/tools/cis_linux.html",
+      "repository_path": "backend/templates/tools/cis_linux.html",
+      "sha256": "7152191fc051518ef501c1cf56247629998d01ccb692c263487257003c89b5e6",
+      "size_bytes": 7394,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/tools/dirb.html",
+      "repository_path": "backend/templates/tools/dirb.html",
+      "sha256": "e8c26108b943218762502cf7b9dfc806158063d99c3f4dca9883d2109f26a801",
+      "size_bytes": 3162,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/tools/guided_assessment.html",
+      "repository_path": "backend/templates/tools/guided_assessment.html",
+      "sha256": "164115a2d29cdd5a929a9180294ca694a9885d97eee3776527e2ad5710330a26",
+      "size_bytes": 6728,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/tools/nmap.html",
+      "repository_path": "backend/templates/tools/nmap.html",
+      "sha256": "13e68d7d4bb073acb362e24b600e103af8d164fc583600dec6620bcf92f27ac7",
+      "size_bytes": 3271,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/tools/nuclei.html",
+      "repository_path": "backend/templates/tools/nuclei.html",
+      "sha256": "f817c34293b6be9aa74da57bf518f60b87f07083801f4a65372cf682850e0b5e",
+      "size_bytes": 4362,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/backend/templates/tools/whatweb.html",
+      "repository_path": "backend/templates/tools/whatweb.html",
+      "sha256": "17fc43049c3e7c7d3cd7aaa9025cffa459f656644cfeff00231ccca50a4bc51d",
+      "size_bytes": 5046,
+      "role": "recovered backend source or template",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/opt/openshield/bin/openshield-setup",
+      "repository_path": "packaging/original/openshield-setup.sh.txt",
+      "sha256": "9030d3b1e96b07e01f36e04cf8c95ecfcb4dbfc53b34448fdb2b7c8bf68efe53",
+      "size_bytes": 1788,
+      "role": "setup helper preserved as non-executable evidence",
+      "content_modified": false
+    },
+    {
+      "rpm_path": "/usr/lib/systemd/system/openshield.service",
+      "repository_path": "packaging/original/openshield.service.txt",
+      "sha256": "157354430325b3cc0a1d566ce1b6b5547e8da55ddaad29cc7cfc3e62d9a07ed3",
+      "size_bytes": 368,
+      "role": "installed service definition, evidence only",
+      "content_modified": false
+    }
+  ]
+}

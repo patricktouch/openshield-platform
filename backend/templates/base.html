@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OpenShield{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #111;
+        }
+
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 290px;
+            background: #17212b;
+            color: #fff;
+            padding: 18px 0;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow: visible;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 700;
+            padding: 0 20px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            margin-bottom: 10px;
+        }
+
+        .menu,
+        .submenu,
+        .toolmenu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-item {
+            position: relative;
+        }
+
+        .menu-link,
+        .submenu-link,
+        .tool-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 18px;
+            color: #f2f5f8;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .menu-link:hover,
+        .submenu-link:hover,
+        .tool-link:hover {
+            background: #263646;
+        }
+
+        .menu-separator {
+            margin: 10px 18px;
+            border-top: 1px solid rgba(255,255,255,.10);
+        }
+
+        .arrow {
+            font-size: 12px;
+            opacity: .8;
+        }
+
+        .submenu,
+        .toolmenu {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            min-width: 260px;
+            background: #1c2834;
+            border: 1px solid #324456;
+            box-shadow: 0 8px 22px rgba(0,0,0,.28);
+        }
+
+        .toolmenu {
+            min-width: 240px;
+            background: #22303e;
+        }
+
+        .menu-item:hover > .submenu,
+        .submenu-item:hover > .toolmenu {
+            display: block;
+        }
+
+        .submenu-item {
+            position: relative;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background: #43b581;
+        }
+
+        .content {
+            margin-left: 290px;
+            width: calc(100% - 255px);
+            padding: 32px;
+        }
+
+        .page-card {
+            background: #fff;
+            border: 1px solid #e1e5ea;
+            border-radius: 8px;
+            padding: 22px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.05);
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 215px;
+            }
+
+            .content {
+                margin-left: 215px;
+                width: calc(100% - 215px);
+                padding: 20px;
+            }
+
+            .submenu,
+            .toolmenu {
+                min-width: 220px;
+            }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">OpenShield</div>
+
+        <ul class="menu">
+
+            <li class="menu-item">
+                <a class="menu-link" href="/">Dashboard</a>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" href="/assets">Assets</a>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" href="/scans">Scans</a>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" href="/findings">Findings</a>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" href="/scanners">Kali Scanners</a>
+            </li>
+
+            <li class="menu-item">
+                <a class="menu-link" href="/auth-profiles">Authentication Profiles</a>
+            </li>
+
+            <li class="menu-separator"></li>
+
+            <!-- 01 - RECONNAISSANCE -->
+            <li class="menu-item">
+                <a class="menu-link" href="#">
+                    <span>01 - Reconnaissance</span>
+                    <span class="arrow">▶</span>
+                </a>
+
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Host Information</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/tools/nmap"><span><span class="status-dot"></span>Nmap</span></a></li>
+                            <li><a class="tool-link" href="/tools/whatweb"><span><span class="status-dot"></span>WhatWeb</span></a></li>
+                        </ul>
+                    </li>
+
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Network Information</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/tools/nmap"><span><span class="status-dot"></span>Nmap</span></a></li>
+                        </ul>
+                    </li>
+
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Network Information: DNS</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/scans?tool=dnsenum">dnsenum</a></li>
+                            <li><a class="tool-link" href="/scans?tool=dnsmap">dnsmap</a></li>
+                            <li><a class="tool-link" href="/scans?tool=dnsrecon">dnsrecon</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- 02 - VULNERABILITY SCANNING -->
+            <li class="menu-item">
+                <a class="menu-link" href="#">
+                    <span>02 - Vulnerability Scanning</span>
+                    <span class="arrow">▶</span>
+                </a>
+
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>General Vulnerability</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/tools/nuclei"><span><span class="status-dot"></span>Nuclei</span></a></li>
+                            <li><a class="tool-link" href="/tools/nmap-nse">Nmap NSE</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Web Vulnerability</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/scans?tool=nikto"><span><span class="status-dot"></span>Nikto</span></a></li>
+                            <li><a class="tool-link" href="/tools/nuclei"><span><span class="status-dot"></span>Nuclei</span></a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- 03 - WEB SCANNING -->
+            <li class="menu-item">
+                <a class="menu-link" href="#">
+                    <span>03 - Web Scanning</span>
+                    <span class="arrow">▶</span>
+                </a>
+
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Discovery</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/tools/whatweb">WhatWeb</a></li>
+			    <li><a class="tool-link" href="/tools/dirb"><span><span class="status-dot"></span>DIRB</span></a></li>	
+                            <li><a class="tool-link" href="/scans?tool=gobuster">Gobuster</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Assessment</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/scans?tool=nikto">Nikto</a></li>
+                            <li><a class="tool-link" href="/tools/nuclei">Nuclei</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- 04 - SSL/TLS -->
+            <li class="menu-item">
+                <a class="menu-link" href="#">
+                    <span>04 - SSL / TLS</span>
+                    <span class="arrow">▶</span>
+                </a>
+
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>TLS Assessment</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/scans?tool=sslscan">SSLScan</a></li>
+                            <li><a class="tool-link" href="/scans?tool=testssl">testssl.sh</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- 05 - CREDENTIALED -->
+            <li class="menu-item">
+                <a class="menu-link" href="#">
+                    <span>05 - Credentialed Assessment</span>
+                    <span class="arrow">▶</span>
+                </a>
+
+                <ul class="submenu">
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Linux</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="/scans?tool=credentialed-linux">SSH Security Assessment</a></li>
+                            <li><a class="tool-link" href="/scans?tool=linux-patch">Patch Assessment</a></li>
+                            <li><a class="tool-link" href="/tools/cis-linux">CIS Benchmark Assessment</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="submenu-item">
+                        <a class="submenu-link" href="#">
+                            <span>Windows</span>
+                            <span class="arrow">▶</span>
+                        </a>
+                        <ul class="toolmenu">
+                            <li><a class="tool-link" href="#">Windows Assessment - Future</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="menu-separator"></li>
+
+            <li class="menu-item">
+                <a class="menu-link" href="#">
+                    <span>Reports</span>
+                    <span class="arrow">▶</span>
+                </a>
+                <ul class="submenu">
+                    <li><a class="submenu-link" href="/reports/executive">Executive Report </a></li>
+                    <li><a class="submenu-link" href="#">Technical Report - Future</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </aside>
+
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>
