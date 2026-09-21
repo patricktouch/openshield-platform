@@ -157,6 +157,55 @@ def init_db():
         )
     """)
 
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS compliance_assessments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            scan_id INTEGER,
+            asset_id INTEGER,
+            framework TEXT,
+            benchmark TEXT,
+            benchmark_level TEXT,
+            assessment_scope TEXT,
+            total_checks INTEGER,
+            passed_checks INTEGER,
+            failed_checks INTEGER,
+            not_applicable_checks INTEGER,
+            error_checks INTEGER,
+            score REAL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (scan_id) REFERENCES scans(id),
+            FOREIGN KEY (asset_id) REFERENCES assets(id)
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS compliance_results (
+            assessment_id INTEGER,
+            control_id TEXT,
+            title TEXT,
+            status TEXT,
+            severity TEXT,
+            evidence TEXT,
+            remediation TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (assessment_id)
+                REFERENCES compliance_assessments(id)
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS windows_agent_reports (
+            hostname TEXT,
+            ip_address TEXT,
+            agent_version TEXT,
+            os_caption TEXT,
+            os_version TEXT,
+            os_build TEXT,
+            raw_json TEXT,
+            collected_at TIMESTAMP
+        )
+    """)
+
     conn.commit()
     conn.close()
 
