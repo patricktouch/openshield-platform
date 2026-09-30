@@ -36,3 +36,18 @@ OpenShield executed:
 
 ```text
 nmap -sT -sV --top-ports 100 -oX - 10.0.18.22
+```
+
+## Test Results
+
+### Three OpenShield scan executions were performed against the same target
+Using the same scanner and discovery profile.
+#### Scan 1
+- Scan ID: 1
+- Status: Completed
+- Exit Code: 0
+- Target: 10.0.18.22
+- Port: 3389/tcp
+- State: open
+- Service: ms-wbt-server
+
