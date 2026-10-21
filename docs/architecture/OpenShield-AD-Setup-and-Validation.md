@@ -5,7 +5,7 @@
 **Environment:** Proxmox VE lab  
 **Domain:** `openshield.net`  
 **Current Phase:** Active Directory infrastructure build and validation  
-**Status:** In progress
+**Status:** Completed
 
 ---
 
@@ -48,7 +48,7 @@ Active VM inventory included systems such as GNS3 VM, Windows 10-SAFEEXE, Kali L
 
 ### Decision
 
-Do **not** promote `Pat-HyperV` to a domain controller.
+ **NOT** promoting `Pat-HyperV` to a domain controller.
 
 Instead:
 
@@ -78,13 +78,13 @@ This gives the capstone better separation of duties, cleaner failure isolation, 
 | System | Role |  IP Address | Status |
 |---|---|------------:|---|
 | Pat-HyperV | Existing Hyper-V host | `10.0.18.2` | Existing infrastructure
-| Windows Server | Planned AD DS / DNS domain controller |   10.0.18.3 | Preflight in progress |
-| Windows-22 | Windows domain endpoint |   10.0.18.47 | Online; ICMP blocked by Windows Defender Firewall |
-| ansible-vuln-lab | Ubuntu target |  10.0.18.43 | Existing lab target |
-| OpenShield | OpenShield application server |  10.0.18.45 | Reachable |
-| kali-scanner01 | OpenShield scanner |  10.0.18.46 | Reachable |
-| Proxmox | Hypervisor |  10.0.18.44 | Existing infrastructure |
-| Default gateway | Network gateway |   10.0.18.1 | Reachable |
+| Windows Server | Planned AD DS / DNS domain controller |   `10.0.18.3` | Preflight in progress |
+| Windows-22 | Windows domain endpoint |   `10.0.18.47` | Online; ICMP blocked by Windows Defender Firewall |
+| ansible-vuln-lab | Ubuntu target |  `10.0.18.43` | Existing lab target |
+| OpenShield | OpenShield application server |  `10.0.18.45` | Reachable |
+| kali-scanner01 | OpenShield scanner |  `10.0.18.46` | Reachable |
+| Proxmox | Hypervisor |  `10.0.18.44` | Existing infrastructure |
+| Default gateway | Network gateway |   `10.0.18.1` | Reachable |
 
 
 Network:
