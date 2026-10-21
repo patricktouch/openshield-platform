@@ -1,0 +1,11 @@
+# Managed by Ansible (roles/common). Local edits will be overwritten.
+{% for server in common_ntp_servers %}
+server {{ server }} iburst
+{% endfor %}
+{% if ansible_os_family == 'RedHat' %}
+driftfile /var/lib/chrony/drift
+{% else %}
+driftfile /var/lib/chrony/chrony.drift
+{% endif %}
+makestep 1.0 3
+rtcsync

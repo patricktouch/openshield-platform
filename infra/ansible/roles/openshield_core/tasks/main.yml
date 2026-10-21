@@ -1,0 +1,26 @@
+---
+# OpenShield core server on CentOS Stream 10.
+# Deploys the backend from the checked-out release tag, a dedicated venv,
+# a hardened systemd unit, and an HTTPS reverse proxy in front of the
+# loopback-only app.
+
+- name: Release gate
+  ansible.builtin.import_tasks: release_gate.yml
+
+- name: Packages and SELinux
+  ansible.builtin.import_tasks: packages.yml
+
+- name: Service account, directories, and SSH key
+  ansible.builtin.import_tasks: account.yml
+
+- name: Application code and Python runtime
+  ansible.builtin.import_tasks: app.yml
+
+- name: HTTPS reverse proxy
+  ansible.builtin.import_tasks: proxy.yml
+
+- name: Host firewall
+  ansible.builtin.import_tasks: firewall.yml
+
+- name: Start services and check health
+  ansible.builtin.import_tasks: service.yml

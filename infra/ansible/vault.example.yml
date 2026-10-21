@@ -1,0 +1,16 @@
+---
+# ============================================================
+# TEMPLATE ONLY. Copy, fill in, then encrypt:
+#   cp vault.example.yml group_vars/all/vault.yml
+#   ansible-vault encrypt group_vars/all/vault.yml
+# Never commit an unencrypted vault file.
+# ============================================================
+
+vault_dashboard_password: "CHANGE-ME-long-random-password"
+
+# Generate with: openssl rand -hex 32
+vault_windows_agent_token: "CHANGE-ME-64-hex-characters"
+
+# Only needed if openshield_genai_provider is gemini or openai.
+vault_gemini_api_key: ""
+vault_openai_api_key: ""

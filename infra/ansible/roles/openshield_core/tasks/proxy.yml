@@ -1,0 +1,72 @@
+---
+- name: Create TLS directory
+  ansible.builtin.file:
+    path: /etc/pki/openshield
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+# Self-signed for the demo. Replace with a CA-issued cert for production.
+- name: Generate self-signed TLS certificate
+  ansible.builtin.command:
+    cmd: >-
+      openssl req -x509 -newkey rsa:3072 -sha256 -nodes
+      -days {{ core_tls_days }}
+      -subj "/CN={{ core_tls_common_name }}"
+      -addext "subjectAltName=DNS:{{ core_tls_common_name }},IP:{{ ansible_host }}"
+      -keyout /etc/pki/openshield/openshield.key
+      -out /etc/pki/openshield/openshield.crt
+    creates: /etc/pki/openshield/openshield.crt
+  notify: Reload nginx
+
+- name: Protect TLS private key
+  ansible.builtin.file:
+    path: /etc/pki/openshield/openshield.key
+    owner: root
+    group: root
+    mode: "0600"
+
+- name: Apply SELinux labels to TLS files
+  ansible.builtin.command:
+    cmd: restorecon -R /etc/pki/openshield
+  changed_when: false
+
+- name: Check whether the dashboard password is current
+  ansible.builtin.command:
+    cmd: htpasswd -vi /etc/nginx/openshield.htpasswd {{ core_dashboard_user }}
+    stdin: "{{ vault_dashboard_password }}"
+  register: core_htpasswd_check
+  changed_when: false
+  failed_when: false
+  no_log: true
+
+- name: Set the dashboard password
+  ansible.builtin.command:
+    cmd: htpasswd -ciB /etc/nginx/openshield.htpasswd {{ core_dashboard_user }}
+    stdin: "{{ vault_dashboard_password }}"
+  when: core_htpasswd_check.rc != 0
+  changed_when: true
+  no_log: true
+  notify: Reload nginx
+
+- name: Protect the password file
+  ansible.builtin.file:
+    path: /etc/nginx/openshield.htpasswd
+    owner: root
+    group: nginx
+    mode: "0640"
+
+- name: Install nginx site config
+  ansible.builtin.template:
+    src: nginx-openshield.conf.j2
+    dest: /etc/nginx/conf.d/openshield.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Validate nginx config
+  ansible.builtin.command:
+    cmd: nginx -t
+  changed_when: false

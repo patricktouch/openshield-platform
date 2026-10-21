@@ -1,0 +1,5 @@
+---
+- name: Baseline for all OpenShield VMs
+  hosts: openshield
+  roles:
+    - common

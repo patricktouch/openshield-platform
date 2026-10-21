@@ -1,0 +1,26 @@
+#!/usr/sbin/nft -f
+# Managed by Ansible (roles/openshield_scanner).
+# Inbound: SSH only from the core server and management sources.
+# Outbound: open, so scans can reach authorized targets.
+flush ruleset
+
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+        meta l4proto { icmp, ipv6-icmp } accept
+{% for src in ([core_ip] + scan_ssh_allowed_sources + [controller_ip]) | select | unique %}
+        tcp dport 22 ip saddr {{ src }} accept
+{% endfor %}
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}

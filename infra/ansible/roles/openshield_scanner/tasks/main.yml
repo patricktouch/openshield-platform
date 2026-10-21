@@ -1,0 +1,147 @@
+---
+# Kali scanner node. OpenShield's core server SSHes in as the runner
+# account and can run approved tools only.
+
+# ---------------- Tools ----------------
+
+- name: Build the package list (adds "=version" where a pin is set)
+  ansible.builtin.set_fact:
+    scan_package_specs: >-
+      {{ scan_package_specs | default([]) +
+         [item ~ ('=' ~ scan_tool_versions[item] if item in scan_tool_versions else '')] }}
+  loop: "{{ scan_packages }}"
+
+- name: Install scan tools
+  ansible.builtin.apt:
+    name: "{{ scan_package_specs }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+    allow_downgrade: "{{ scan_tool_versions | length > 0 }}"
+
+- name: Hold pinned packages so upgrades do not change them
+  ansible.builtin.dpkg_selections:
+    name: "{{ item.key }}"
+    selection: hold
+  loop: "{{ scan_tool_versions | dict2items }}"
+
+- name: Check the DIRB wordlist OpenShield expects
+  ansible.builtin.stat:
+    path: /usr/share/dirb/wordlists/common.txt
+  register: scan_dirb_wordlist
+  failed_when: not scan_dirb_wordlist.stat.exists
+
+- name: Find the nmap binary
+  ansible.builtin.stat:
+    path: /usr/lib/nmap/nmap
+  register: scan_nmap_binary
+
+- name: Give nmap raw-socket capabilities (for -O)
+  when: scan_nmap_binary.stat.exists
+  community.general.capabilities:
+    path: /usr/lib/nmap/nmap
+    capability: cap_net_raw,cap_net_admin,cap_net_bind_service+eip
+    state: "{{ 'present' if scan_nmap_raw_sockets | bool else 'absent' }}"
+
+# ---------------- Runner account ----------------
+
+- name: Create the runner account
+  ansible.builtin.user:
+    name: "{{ scanner_user }}"
+    shell: /bin/bash
+    create_home: true
+    password: "!"
+
+- name: Create the credentials directory for authenticated scans
+  ansible.builtin.file:
+    path: "~{{ scanner_user }}/.openshield/credentials"
+    state: directory
+    owner: "{{ scanner_user }}"
+    group: "{{ scanner_user }}"
+    mode: "0700"
+
+- name: Install the command allowlist wrapper
+  ansible.builtin.template:
+    src: openshield-runner.py.j2
+    dest: /usr/local/bin/openshield-runner
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Read the core server's public key
+  ansible.builtin.slurp:
+    src: "{{ hostvars[groups['core'][0]]['openshield_ssh_key'] | default('/var/lib/openshield/id_ed25519') }}.pub"
+  delegate_to: "{{ groups['core'][0] }}"
+  register: scan_core_pubkey
+
+- name: Authorize only the core server's key, only from the core IP
+  ansible.posix.authorized_key:
+    user: "{{ scanner_user }}"
+    key: "{{ scan_core_pubkey.content | b64decode | trim }}"
+    key_options: "{{ scan_key_options | join(',') }}"
+  vars:
+    scan_key_options: >-
+      {{ ['from="' ~ core_ip ~ '"']
+         + (['command="/usr/local/bin/openshield-runner"'] if scan_enforce_command_allowlist | bool else [])
+         + ['no-agent-forwarding', 'no-port-forwarding', 'no-X11-forwarding', 'no-pty'] }}
+    exclusive: true
+    manage_dir: true
+
+- name: Update Nuclei templates
+  ansible.builtin.command:
+    cmd: nuclei -update-templates -silent
+  become: true
+  become_user: "{{ scanner_user }}"
+  when: scan_update_nuclei_templates | bool
+  changed_when: true
+  failed_when: false  # needs internet; the build log records the result
+  register: scan_nuclei_update
+
+# ---------------- Firewall ----------------
+
+- name: Install nftables ruleset
+  ansible.builtin.template:
+    src: nftables.conf.j2
+    dest: /etc/nftables.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: nft -c -f %s
+  notify: Reload nftables
+
+- name: Enable nftables
+  ansible.builtin.service:
+    name: nftables
+    state: started
+    enabled: true
+
+# ---------------- Version record ----------------
+
+- name: Record installed tool versions
+  ansible.builtin.shell:
+    cmd: |
+      set -o pipefail
+      echo "host: {{ inventory_hostname }}"
+      echo "recorded_at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      dpkg-query -W -f='${Package} ${Version}\n' {{ scan_packages | join(' ') }}
+      echo "--- nuclei -version (as {{ scanner_user }}) ---"
+      sudo -u {{ scanner_user }} nuclei -version 2>&1 | tail -n 5 || true
+    executable: /bin/bash
+  register: scan_versions
+  changed_when: false
+
+- name: Create the local artifacts folder
+  ansible.builtin.file:
+    path: "{{ playbook_dir }}/../artifacts"
+    state: directory
+    mode: "0755"
+  delegate_to: localhost
+  become: false
+
+- name: Save tool versions to the control laptop (for the build log)
+  ansible.builtin.copy:
+    content: "{{ scan_versions.stdout }}\n"
+    dest: "{{ playbook_dir }}/../artifacts/{{ inventory_hostname }}-tool-versions.txt"
+    mode: "0644"
+  delegate_to: localhost
+  become: false

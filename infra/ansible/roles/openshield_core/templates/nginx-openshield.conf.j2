@@ -1,0 +1,50 @@
+# Managed by Ansible (roles/openshield_core).
+# HTTPS front door for the loopback-only OpenShield app.
+
+server {
+    listen {{ core_https_port }} ssl;
+    server_name {{ core_tls_common_name }} {{ ansible_host }};
+
+    ssl_certificate     /etc/pki/openshield/openshield.crt;
+    ssl_certificate_key /etc/pki/openshield/openshield.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+
+    client_max_body_size 10m;
+    proxy_read_timeout {{ core_proxy_timeout_seconds }}s;
+    proxy_send_timeout {{ core_proxy_timeout_seconds }}s;
+
+    proxy_set_header Host              $host;
+    proxy_set_header X-Real-IP         $remote_addr;
+    proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+
+    # Windows agents authenticate with their own bearer token.
+    location = /api/agents/windows/report {
+        allow 127.0.0.1;
+{% for src in core_agent_allowed_sources | unique %}
+        allow {{ src }};
+{% endfor %}
+        deny all;
+        proxy_pass http://{{ openshield_bind_host }}:{{ openshield_bind_port }};
+    }
+
+    # Everything else: management sources + dashboard login.
+    location / {
+        allow 127.0.0.1;
+{% for src in (core_dashboard_allowed_sources + [controller_ip]) | select | unique %}
+        allow {{ src }};
+{% endfor %}
+        deny all;
+
+        auth_basic "OpenShield";
+        auth_basic_user_file /etc/nginx/openshield.htpasswd;
+
+        proxy_pass http://{{ openshield_bind_host }}:{{ openshield_bind_port }};
+    }
+}

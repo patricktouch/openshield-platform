@@ -1,0 +1,46 @@
+---
+# Runs on the control laptop: the deployed code must be a reviewed tag.
+
+- name: Read the release tag of the checkout
+  ansible.builtin.command:
+    cmd: git -C {{ openshield_repo_root }} describe --tags --exact-match HEAD
+  delegate_to: localhost
+  become: false
+  run_once: true
+  register: core_git_tag
+  changed_when: false
+  failed_when: false
+
+- name: Read the commit SHA of the checkout
+  ansible.builtin.command:
+    cmd: git -C {{ openshield_repo_root }} rev-parse HEAD
+  delegate_to: localhost
+  become: false
+  run_once: true
+  register: core_git_sha
+  changed_when: false
+
+- name: Check for uncommitted changes
+  ansible.builtin.command:
+    cmd: git -C {{ openshield_repo_root }} status --porcelain --untracked-files=no
+  delegate_to: localhost
+  become: false
+  run_once: true
+  register: core_git_dirty
+  changed_when: false
+
+- name: Refuse to deploy untagged or modified code
+  ansible.builtin.assert:
+    that:
+      - core_git_tag.rc == 0
+      - core_git_dirty.stdout | length == 0
+    fail_msg: >-
+      The checkout at {{ openshield_repo_root }} is not exactly on a release tag
+      or has uncommitted changes. Run 'git checkout <tag>' first, or set
+      openshield_allow_untagged=true for lab testing only.
+  when: not (openshield_allow_untagged | bool)
+
+- name: Record what is being deployed
+  ansible.builtin.set_fact:
+    openshield_release: "{{ core_git_tag.stdout if core_git_tag.rc == 0 else 'untagged' }}"
+    openshield_commit: "{{ core_git_sha.stdout }}"

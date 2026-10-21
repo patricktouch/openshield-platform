@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# Managed by Ansible (roles/openshield_scanner).
+#
+# Forced command for the OpenShield core key. sshd puts the requested
+# command in SSH_ORIGINAL_COMMAND; this wrapper runs it only if the first
+# word is an approved tool. No shell is used, so ; | && $( ) cannot chain
+# extra commands. Every request is logged to syslog (journalctl -t openshield-runner).
+import os
+import shlex
+import shutil
+import sys
+import syslog
+
+ALLOWED = {{ scan_allowed_commands | to_json }}
+
+syslog.openlog("openshield-runner", syslog.LOG_PID, syslog.LOG_AUTH)
+requested = os.environ.get("SSH_ORIGINAL_COMMAND", "")
+client = os.environ.get("SSH_CLIENT", "unknown").split(" ")[0]
+
+
+def deny(reason):
+    syslog.syslog(syslog.LOG_WARNING, f"DENY from={client} reason={reason} cmd={requested!r}")
+    print(f"openshield-runner: denied ({reason})", file=sys.stderr)
+    sys.exit(126)
+
+
+try:
+    argv = shlex.split(requested)
+except ValueError:
+    deny("unparseable")
+
+if not argv:
+    deny("interactive session")
+
+# OpenShield checks tool presence with "command -v <tool>" (a shell
+# builtin), so answer that directly instead of opening a shell.
+if len(argv) == 3 and argv[0] == "command" and argv[1] == "-v":
+    path = shutil.which(argv[2]) if argv[2] in ALLOWED else None
+    syslog.syslog(syslog.LOG_INFO, f"ALLOW from={client} cmd={requested!r}")
+    if path:
+        print(path)
+        sys.exit(0)
+    sys.exit(1)
+
+if os.path.basename(argv[0]) != argv[0] or argv[0] not in ALLOWED:
+    deny(f"tool not allowed: {argv[0]}")
+
+binary = shutil.which(argv[0])
+if binary is None:
+    deny(f"tool not installed: {argv[0]}")
+
+syslog.syslog(syslog.LOG_INFO, f"ALLOW from={client} cmd={requested!r}")
+{% if scan_nmap_raw_sockets | bool %}
+if argv[0] == "nmap":
+    os.environ["NMAP_PRIVILEGED"] = "1"
+{% endif %}
+os.execv(binary, argv)

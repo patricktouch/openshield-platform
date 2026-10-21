@@ -1,0 +1,29 @@
+# Managed by Ansible (roles/openshield_core).
+# Replaces the recovered RPM unit: uses the validated venv and binds to
+# loopback only (see docs/deployment/systemd-runtime.md).
+# Release: {{ openshield_release }} ({{ openshield_commit }})
+[Unit]
+Description=OpenShield Security Assessment Platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openshield
+Group=openshield
+WorkingDirectory={{ openshield_backend_dir }}
+EnvironmentFile={{ openshield_config_dir }}/openshield.env
+ExecStart={{ openshield_venv }}/bin/python -m uvicorn main:app --host {{ openshield_bind_host }} --port {{ openshield_bind_port }}
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ReadWritePaths={{ openshield_state_dir }}
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+---
+- name: Enable firewalld
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+
+# Add the allow rules first so the play cannot cut off its own session.
+- name: Allow SSH from management sources
+  ansible.posix.firewalld:
+    zone: public
+    rich_rule: 'rule family="ipv4" source address="{{ item }}" service name="ssh" accept'
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: "{{ (core_dashboard_allowed_sources + [controller_ip]) | select | unique }}"
+
+- name: Allow HTTPS from dashboard and agent sources
+  ansible.posix.firewalld:
+    zone: public
+    rich_rule: 'rule family="ipv4" source address="{{ item }}" port port="{{ core_https_port }}" protocol="tcp" accept'
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: "{{ (core_dashboard_allowed_sources + core_agent_allowed_sources + [controller_ip]) | select | unique }}"
+
+- name: Remove open-to-all services from the public zone
+  ansible.posix.firewalld:
+    zone: public
+    service: "{{ item }}"
+    permanent: true
+    immediate: true
+    state: disabled
+  loop:
+    - ssh
+    - cockpit
+    - dhcpv6-client

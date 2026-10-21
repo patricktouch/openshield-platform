@@ -1,0 +1,49 @@
+---
+# ============================================================
+# Kali scanner node
+# ============================================================
+
+# Tools OpenShield calls (see approved_tools and scan profiles in main.py).
+scan_packages:
+  - nmap
+  - nuclei
+  - nikto
+  - whatweb
+  - sslscan
+  - testssl.sh
+  - dirb
+  - openssh-client
+  - nftables
+  - python3
+
+# Optional exact version pins, e.g. { nmap: "7.95+dfsg-1kali1" }.
+# Leave empty to install current Kali versions; installed versions are
+# always recorded in artifacts/ for the build log.
+scan_tool_versions: {}
+
+# Force every OpenShield SSH command through the allowlist wrapper.
+scan_enforce_command_allowlist: true
+
+# Executables the wrapper allows as the first word of a command.
+# "ssh" is required for credentialed Linux checks (Kali -> target).
+scan_allowed_commands:
+  - hostname
+  - nmap
+  - nuclei
+  - nikto
+  - whatweb
+  - sslscan
+  - testssl.sh
+  - dirb
+  - ssh
+
+# Give nmap raw-socket capabilities so OS detection (-O) works without
+# sudo. Off by default; discovery scans use -sT and do not need it.
+scan_nmap_raw_sockets: false
+
+# Download Nuclei templates during setup (needs internet).
+scan_update_nuclei_templates: true
+
+# Sources allowed to SSH into Kali (the core server is always added).
+scan_ssh_allowed_sources:
+  - "{{ mgmt_subnet }}"

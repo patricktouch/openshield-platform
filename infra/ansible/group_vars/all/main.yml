@@ -1,0 +1,27 @@
+---
+# ============================================================
+# Site-wide settings. Edit these for each appliance build.
+# ============================================================
+
+# Management network that admins (and the Ansible control laptop) use.
+mgmt_subnet: "10.0.10.0/24"
+
+# Time zone and NTP
+common_timezone: "America/Los_Angeles"
+common_ntp_servers:
+  - "0.pool.ntp.org"
+  - "1.pool.ntp.org"
+
+# Run a full package upgrade during the play (recommended for new builds).
+common_apply_updates: true
+
+# Admin login account created during the OS install (must already exist
+# and already accept your SSH key, or password login will lock you out).
+admin_user: "{{ ansible_user }}"
+
+# Scanner account on Kali that OpenShield connects to.
+scanner_user: "osrunner"
+
+# Management IPs of the two VMs (taken from the inventory).
+core_ip: "{{ hostvars[groups['core'][0]]['ansible_host'] }}"
+scan_ip: "{{ hostvars[groups['scan'][0]]['ansible_host'] }}"

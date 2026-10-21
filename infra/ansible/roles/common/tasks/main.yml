@@ -1,0 +1,101 @@
+---
+# Baseline for both VMs: lockout guard, hostname, time, updates, SSH hardening.
+
+- name: Find the controller address for this SSH session
+  ansible.builtin.set_fact:
+    controller_ip: "{{ (ansible_env.SSH_CLIENT | default('')).split(' ') | first }}"
+
+- name: Check that the admin account has an SSH key installed
+  ansible.builtin.stat:
+    path: "~{{ admin_user }}/.ssh/authorized_keys"
+  register: common_admin_keys
+  become: true
+
+- name: Stop before disabling password login if no SSH key is present
+  ansible.builtin.assert:
+    that:
+      - common_admin_keys.stat.exists
+      - common_admin_keys.stat.size > 0
+    fail_msg: >-
+      {{ admin_user }} has no ~/.ssh/authorized_keys on {{ inventory_hostname }}.
+      Run ssh-copy-id {{ admin_user }}@{{ ansible_host }} first, or this play
+      would lock you out when it disables password login.
+
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Set time zone
+  community.general.timezone:
+    name: "{{ common_timezone }}"
+
+# ---------------- Packages and updates ----------------
+
+- name: Apply all updates (EL)
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest  # noqa package-latest
+    update_cache: true
+  when:
+    - ansible_os_family == "RedHat"
+    - common_apply_updates | bool
+
+- name: Apply all updates (Kali/Debian)
+  ansible.builtin.apt:
+    upgrade: full
+    update_cache: true
+    cache_valid_time: 3600
+  when:
+    - ansible_os_family == "Debian"
+    - common_apply_updates | bool
+
+- name: Install baseline packages
+  ansible.builtin.package:
+    name:
+      - chrony
+      - openssh-server
+      - curl
+      - qemu-guest-agent
+    state: present
+
+- name: Enable QEMU guest agent
+  ansible.builtin.service:
+    name: qemu-guest-agent
+    state: started
+    enabled: true
+  failed_when: false  # starts only when the Proxmox agent option is enabled
+
+# ---------------- Time sync ----------------
+
+- name: Configure chrony servers
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: "{{ '/etc/chrony.conf' if ansible_os_family == 'RedHat' else '/etc/chrony/chrony.conf' }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart chrony
+
+- name: Enable chrony
+  ansible.builtin.service:
+    name: "{{ 'chronyd' if ansible_os_family == 'RedHat' else 'chrony' }}"
+    state: started
+    enabled: true
+
+# ---------------- SSH hardening ----------------
+
+- name: Harden sshd (key-only, no root login)
+  ansible.builtin.template:
+    src: sshd-openshield.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-openshield.conf
+    owner: root
+    group: root
+    mode: "0600"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload sshd
+
+- name: Enable sshd
+  ansible.builtin.service:
+    name: "{{ 'sshd' if ansible_os_family == 'RedHat' else 'ssh' }}"
+    state: started
+    enabled: true
