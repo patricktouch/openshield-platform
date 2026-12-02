@@ -22,8 +22,11 @@ Small organizations carry significant security responsibilities with limited sta
 
 OpenShield brings assessment tools, information about systems, and understandable findings into a shared workflow. Our goal is to help resource-constrained organizations see what needs attention and work toward practical improvements.
 
-**Project stage:** Working capstone prototype. The examples below show lab demonstrations. Public build and installation guides are being prepared.
-
+**Project stage:** Working capstone prototype preparing for team-assisted
+nonprofit pilots. The examples below show lab demonstrations. A draft lab
+setup runbook is available for deployments coordinated with the OpenShield
+team. 
+The mini-rig assembly guide is located on [openshield.net](https://openshield.net)
 ## See OpenShield in practice
 
 The results view connects assessment checks and findings to the systems being assessed. It keeps the finding source, severity, and detected services visible so a reviewer can understand the context.
@@ -79,7 +82,8 @@ Guided assessment, remediation, verification, and reporting are areas of ongoing
 ## Explore the project
 
 - **Project overview and current materials:** [openshield.net](https://openshield.net).
-- **Build and installation documentation:** [Build & Install](https://openshield.net/#build). Public guides are being prepared.
+- **Pilot lab setup:** [Draft lab setup runbook](docs/deployment/OpenShield_M70q_Lab_Replication_Runbook.md). Setup is coordinated with the OpenShield team.
+- **Mini-rig assembly guide:** In preparation.
 - **Recorded demonstration:** In preparation.
 - **Questions or interest in the nonprofit pilot:** [contact@openshield.net](mailto:contact@openshield.net).
 

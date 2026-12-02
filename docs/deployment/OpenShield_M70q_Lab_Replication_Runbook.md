@@ -1,8 +1,29 @@
-# OpenShield Lab Build Runbook
+# OpenShield Pilot Lab Setup Runbook
 ## Lenovo ThinkCentre M70q: Proxmox + CentOS Stream 10 + Kali Linux
 
-**Purpose:** Reproduce the OpenShield lab on a Lenovo ThinkCentre M70q with an Intel Core i5 12th Gen CPU, 32 GB RAM, and a 256 GB M.2 SSD.
+> **Status: Draft for team-assisted pilot deployments.**
+>
+> This runbook documents the OpenShield reference lab environment.
+> Pilot setup and assessments are coordinated with the OpenShield team.
+> Some deployment steps require direct team assistance.
+>
+> To discuss a pilot, contact [contact@openshield.net](mailto:contact@openshield.net).
 
+**Purpose:** Document the reference lab setup and support pilot deployments
+carried out with the OpenShield team.
+
+**Audience:** OpenShield team members and technical participants working
+with the team on an agreed pilot deployment.
+
+# Before You Begin:
+
+| Before proceeding with… | Confirm with the OpenShield team |
+|---|---|
+| Preparing the host and VMs | The designated hardware, storage, network configuration, and access method. |
+| Installing the application | The approved RPM, its expected checksum, and the matching source revision. |
+| Starting OpenShield | Completion of application deployment, database setup, and required configuration. |
+| Connecting the scanner | Scanner account, SSH keys, host trust, and required tool versions. |
+| Running an assessment | The authorized target and agreed assessment scope. |
 **Target architecture**
 
 ```text
@@ -294,6 +315,11 @@ OpenShield RPM not installed.
 
 # 9. Transfer the OpenShield RPM
 
+### Identifies the approved pilot package from team.
+### Identify the package filename and version for that deployment.
+### The team supplies the expected SHA-256 for that exact package.
+
+
 Example:
 
 ```bash
@@ -323,7 +349,7 @@ Known SHA-256 from the original RPM Versiom 1.0.0:
 ```text
 e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83
 ```
-
+## Stop if the checksum does not match
 ## 10.2 RPM Integrity and Signature
 
 ```bash
@@ -403,216 +429,213 @@ drwxr-xr-x. 3 root root
 /usr/bin/openshield-setup
 uid=994(openshield) gid=994(openshield) groups=994(openshield)
 ```
+## 12. Download the Team-Approved Source and Prepare the Python Runtime
 
----
-# 12. Download the Reviewed Repository and Provision the Python Runtime
+**Run on:** The CentOS Stream 10 OpenShield VM, using the designated administrator account with sudo access.
 
-**Run this section inside the CentOS Stream 10 OpenShield VM, as your normal sudo-capable administrator. Do not run it on the Proxmox host, Kali, or Windows.**
+This section prepares a fresh lab VM for a team-assisted pilot. The OpenShield team selects the package and matching source revision. Application deployment, database setup, and required configuration are completed with the team before service startup.
 
-The original RPM does not install the application's Python dependencies. The repository supplies the runtime script and its matching dependency snapshot. Download them together from one reviewed commit; do not combine individually downloaded files from different revisions.
+### 12.1 Before downloading
 
-This is a fresh-lab provisioning procedure, not an in-place production upgrade or an approval for production use. The current private repository could not be retrieved while preparing this revision. Patrick must identify the reviewed commit and the installer must inspect its script before execution.
+Confirm the following with the OpenShield team:
 
-## 12.1 Before downloading
-
-Patrick must provide a **full 40-character Git commit SHA** for the reviewed baseline on `main`. A SHA identifies the chosen revision; it does not, by itself, prove that the code was reviewed or signed. Do not automatically select whichever commit is newest.
-
-Required access and prerequisites:
-
-- The OpenShield RPM from Section 11 is installed on this CentOS VM.
-- The VM can reach GitHub over SSH and the approved Python package index over HTTPS.
-- The repository owner can add a read-only deploy key to `patricktouch/openshield-platform`.
+- The approved OpenShield RPM from Section 11 is installed on this CentOS VM.
+- The team has supplied the full 40-character Git commit SHA selected for this deployment.
+- The VM can reach GitHub and the approved Python package index over HTTPS.
+- Git is installed, and the selected baseline uses Python 3.12.
 - A clean-VM checkpoint or recoverable backup exists before runtime provisioning.
-- Use the administrator's account for Git; do not give the running `openshield` service GitHub credentials.
+- This is a fresh runtime setup. An existing installation requires team review before proceeding.
 
+Use the administrator's account for the repository checkout. Keep the same CentOS terminal open throughout Section 12.
 
-## 12.2 Create a separate repository-download key
+### 12.2 Public repository access
 
-A GitHub deploy key can be limited to one repository and left read-only. This keeps repository download access separate from a developer's personal GitHub credentials. [R1]
+The public repository is available at:
 
-**Do not reuse `/var/lib/openshield/id_ed25519`. That key is for CentOS-to-Kali scanner access.**
+<https://github.com/patricktouch/openshield-platform>
 
-Run this block on CentOS:
+These instructions use HTTPS to download the repository. A GitHub account, personal access token, or repository deploy key is not required for this public download.
+
+The CentOS-to-Kali scanner SSH key is separate. The scanner key instructions later in this runbook still apply.
+
+### 12.3 Set the team-approved revision
+
+Replace the placeholder below with the full 40-character commit SHA supplied by the OpenShield team. Confirm that this revision matches the approved package and pilot deployment plan.
+
+```bash
+OPENSHIELD_RELEASE_COMMIT="REPLACE_WITH_TEAM_APPROVED_40_CHARACTER_COMMIT"
+OPENSHIELD_REPO_DIR="$HOME/src/openshield-platform"
+```
+
+The placeholder intentionally prevents the next step from proceeding until a revision has been selected. Keep these variables available in this terminal for the remaining steps.
+
+### 12.4 Download and check out the selected revision
+
+The destination must be new. If it already exists, stop and have the team review that checkout.
 
 ```bash
 (
     set -euo pipefail
-    install -d -m 0700 "$HOME/.ssh"
-    KEY="$HOME/.ssh/openshield_repo_ed25519"
+    : "${OPENSHIELD_RELEASE_COMMIT:?Complete Section 12.3 first.}"
+    : "${OPENSHIELD_REPO_DIR:?Complete Section 12.3 first.}"
 
-    if [[ -e "$KEY" || -L "$KEY" || -e "$KEY.pub" ]]; then
-        echo "STOP: repository key files already exist. Do not overwrite them." >&2
+    if [[ ! "$OPENSHIELD_RELEASE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]]; then
+        echo "STOP: set the full commit SHA supplied by the team." >&2
+        exit 1
+    fi
+    openshield_expected_commit="${OPENSHIELD_RELEASE_COMMIT,,}"
+
+    if [[ -e "$OPENSHIELD_REPO_DIR" || -L "$OPENSHIELD_REPO_DIR" ]]; then
+        echo "STOP: the repository destination already exists. Contact the team." >&2
         exit 1
     fi
 
-    ssh-keygen -t ed25519 -f "$KEY" \
-      -C "$(hostname)-openshield-repo-readonly"
+    mkdir -p "$(dirname -- "$OPENSHIELD_REPO_DIR")"
+    git clone --no-checkout --branch main --single-branch \
+        https://github.com/patricktouch/openshield-platform.git \
+        "$OPENSHIELD_REPO_DIR"
+
+    cd "$OPENSHIELD_REPO_DIR"
+    openshield_resolved_commit="$(git rev-parse --verify --end-of-options "${openshield_expected_commit}^{commit}")"
+
+    if [[ "$openshield_resolved_commit" != "$openshield_expected_commit" ]]; then
+        echo "STOP: the supplied SHA must identify the selected commit itself." >&2
+        exit 1
+    fi
+
+    if ! git merge-base --is-ancestor "$openshield_expected_commit" origin/main; then
+        echo "STOP: the selected commit is not in the downloaded main history." >&2
+        exit 1
+    fi
+
+    git checkout --detach "$openshield_expected_commit"
+    git --no-pager log -1 --format='Commit: %H%nDate: %cI%nSubject: %s'
+    echo "PASS: the selected source revision is checked out."
 )
 ```
 
-Choose a passphrase when prompted for this interactive installation. Enter it when Git/SSH requests it. If an approved key already exists, keep it and verify its registration instead of creating another one.
+Continue only if the block prints PASS. On any error, stop and contact the team before proceeding. Preserve the error message and the existing checkout for review.
 
-Display **only the public key**:openshield1
+A detached checkout is intentional: the source files correspond to the selected commit. These checks confirm the revision's identity and presence in the downloaded history; the team supplies the deployment decision. Future deployments require another team-selected revision.
 
-```bash
-cat "$HOME/.ssh/openshield_repo_ed25519.pub"
-```
-
-Send that one public-key line to Patrick through the agreed channel. Do not send the file without `.pub`.
-
-## 12.3 Patrick: grant read-only access in GitHub
-
-In the `patricktouch/openshield-platform` repository, open:
-
-```text
-Settings -> Deploy keys -> Add deploy key
-```
-
-Enter:
-
-```text
-Title: M70q-OpenShield-ReadOnly
-Key:   the complete public-key line from Section 12.2
-Allow write access: UNCHECKED
-```
-
-Save the key. Keep the repository private. Use a separate key for each deployment machine and remove its deploy key from GitHub when that machine is retired. [R1]
-
-This grants repository source access to the machine; it is not a scanner authorization and does not grant access to arbitrary other repositories.
-
-## 12.4 Test GitHub access and verify the server identity
-
-On CentOS:
-
-```bash
-ssh -T \
-  -i "$HOME/.ssh/openshield_repo_ed25519" \
-  -o IdentitiesOnly=yes \
-  -o IdentityAgent=none \
-  -o HostKeyAlgorithms=ssh-ed25519 \
-  -o StrictHostKeyChecking=ask \
-  git@github.com
-```
-
-Before accepting a new host key, compare its fingerprint with GitHub's official fingerprint page. The Ed25519 fingerprint published when this revision was prepared was: [R2]
-
-```text
-SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
-```
-
-If it differs, stop and verify through GitHub's official documentation; do not bypass the warning. The expected success message confirms authentication and says that GitHub does not provide shell access. This SSH test normally exits with status **1 even on successful authentication**; do not mistake that for the status convention of your Kali remote-command test. [R3]
-
-If access is denied, check which public key was registered and that it belongs to this repository. Do not share a GitHub password or make the repository public to solve authentication.
-
-## 12.5 Clone the repository and select the approved revision
-
-Download to the administrator's home directory, not directly over `/opt/openshield`:
-
-```bash
-mkdir -p "$HOME/src"
-
-GIT_SSH_COMMAND="ssh -i \"$HOME/.ssh/openshield_repo_ed25519\" -o IdentitiesOnly=yes -o IdentityAgent=none -o HostKeyAlgorithms=ssh-ed25519 -o StrictHostKeyChecking=yes" \
-  git clone --no-checkout --branch main --single-branch \
-  git@github.com:patricktouch/openshield-platform.git \
-  "$HOME/src/openshield-platform"
-```
-
-This downloads the repository history without checking out a moving branch tip as the deployment version. No repository application code is run by these instructions during this download. If the destination already exists, stop and inspect it; do not delete it or force a reset. [R4]
-
-Keep this terminal session open. Enter the approved SHA when prompted:
-
-```bash
-# Fixed repository revision selected for this deployment.
-RELEASE_COMMIT="fc84823bd35638d678352ed4070a05e5074640ee"
-
-# Validate and check out the revision without interactive prompts.
-if cd "$HOME/src/openshield-platform" &&
-   [[ "$RELEASE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ]] &&
-   git rev-parse --verify --end-of-options "${RELEASE_COMMIT}^{commit}" >/dev/null &&
-   git merge-base --is-ancestor "$RELEASE_COMMIT" origin/main &&
-   git checkout --detach "$RELEASE_COMMIT" &&
-   [[ "$(git rev-parse HEAD)" == "$RELEASE_COMMIT" ]] &&
-   git --no-pager log -1 --format='Commit: %H%nDate: %cI%nSubject: %s'; then
-    printf '\nPASS: selected repository revision is checked out.\n'
-else
-    printf '\nSTOP: repository checkout or validation failed. Do not continue.\n' >&2
-fi
-```
-
-Stop if this block reports an error. A detached checkout is intentional: the working files now correspond to the specified commit rather than a branch that can advance. Being in `main` history is an additional consistency check, not proof of approval. [R5]
-
-Do not run `git pull` to choose deployment versions. A future change needs another approved revision and validation.
-
-## 12.6 Verify the files and review the runtime script
-
-From the downloaded repository root:
-
-```bash
-cd "$HOME/src/openshield-platform"
-
-ls -l \
-  backend/requirements.lock.txt \
-  tools/setup-python-runtime.sh \
-  packaging/systemd/10-runtime.conf
-
-git status --short
-cat tools/setup-python-runtime.sh
-cat backend/requirements.lock.txt
-bash -n tools/setup-python-runtime.sh
-```
-
-All named files must exist and be nonempty. `git status --short` should show no changes in this fresh checkout. `bash -n` checks shell syntax without running the installer; it is not a security review.
-
-**Read the complete script before using sudo.** The earlier script built in this project removes and recreates `/opt/openshield/venv`. Do not run that version over a working installation without a separate maintenance and rollback plan. If the selected revision behaves differently, have Patrick review and update these instructions before execution.
-
-The directory layout matters:
-
-```text
-~/src/openshield-platform/
-|-- backend/requirements.lock.txt
-|-- tools/setup-python-runtime.sh
-`-- packaging/systemd/10-runtime.conf
-```
-
-The script and dependency snapshot must come from this same checkout. Do not copy just the shell script into `/tmp` and expect its relative repository paths to exist.
-
-## 12.7 Provision a fresh runtime, with an overwrite guard
-
-The block below refuses to replace an existing virtual environment. It is deliberately intended for the new replication VM only.
-
-After reviewing the script, run:
+### 12.5 Verify the checkout and required files
 
 ```bash
 (
     set -euo pipefail
-    cd "$HOME/src/openshield-platform"
+    : "${OPENSHIELD_RELEASE_COMMIT:?Complete Section 12.3 in this terminal.}"
+    : "${OPENSHIELD_REPO_DIR:?Complete Section 12.3 in this terminal.}"
 
-    if [[ ! -s tools/setup-python-runtime.sh || ! -s backend/requirements.lock.txt ]]; then
-        echo "STOP: the runtime script or dependency snapshot is missing/empty." >&2
+    if [[ ! "$OPENSHIELD_RELEASE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ||
+          ! -d "$OPENSHIELD_REPO_DIR/.git" ]]; then
+        echo "STOP: the selected revision or repository checkout is missing." >&2
         exit 1
     fi
 
-    if [[ -n "$(git status --porcelain)" ]]; then
-        echo "STOP: checkout is modified. Use the reviewed, unchanged files." >&2
+    cd "$OPENSHIELD_REPO_DIR"
+    openshield_origin="$(git remote get-url origin)"
+    openshield_head="$(git rev-parse HEAD)"
+    openshield_changes="$(git status --porcelain)"
+
+    if [[ "$openshield_origin" != "https://github.com/patricktouch/openshield-platform.git" ||
+          "$openshield_head" != "${OPENSHIELD_RELEASE_COMMIT,,}" ||
+          -n "$openshield_changes" ]]; then
+        echo "STOP: repository identity, revision, or working files do not match." >&2
         exit 1
     fi
+
+    for openshield_file in \
+        backend/requirements.lock.txt \
+        tools/setup-python-runtime.sh \
+        packaging/systemd/10-runtime.conf
+    do
+        if [[ ! -s "$openshield_file" ]]; then
+            echo "STOP: required file is missing or empty: $openshield_file" >&2
+            exit 1
+        fi
+    done
+
+    echo "PASS: the selected checkout is unchanged and required files are present."
+)
+```
+
+Continue only if the block prints PASS. Keep the runtime script, dependency snapshot, and systemd configuration together in this checkout.
+
+### 12.6 Review the runtime script with the team
+
+Read the complete script and dependency snapshot:
+
+```bash
+(
+    set -euo pipefail
+    : "${OPENSHIELD_REPO_DIR:?Complete Section 12.3 in this terminal.}"
+    cd "$OPENSHIELD_REPO_DIR"
+
+    cat tools/setup-python-runtime.sh
+    cat backend/requirements.lock.txt
+    bash -n tools/setup-python-runtime.sh
+)
+```
+
+The currently documented runtime script removes and recreates `/opt/openshield/venv`. The next step therefore refuses to proceed if that path already exists.
+
+The team must confirm the selected script's behavior before it is run with sudo. `bash -n` checks shell syntax only. If the selected revision differs from the documented procedure, have the team reconcile the instructions first.
+
+### 12.7 Provision a fresh runtime
+
+Proceed after the team has reviewed the selected script. This block checks the checkout again, verifies the prerequisites, and preserves an existing virtual environment by stopping before installation.
+
+```bash
+(
+    set -euo pipefail
+    : "${OPENSHIELD_RELEASE_COMMIT:?Complete Section 12.3 in this terminal.}"
+    : "${OPENSHIELD_REPO_DIR:?Complete Section 12.3 in this terminal.}"
+
+    if [[ ! "$OPENSHIELD_RELEASE_COMMIT" =~ ^[0-9a-fA-F]{40}$ ||
+          ! -d "$OPENSHIELD_REPO_DIR/.git" ]]; then
+        echo "STOP: the selected revision or repository checkout is missing." >&2
+        exit 1
+    fi
+
+    cd "$OPENSHIELD_REPO_DIR"
+    openshield_origin="$(git remote get-url origin)"
+    openshield_head="$(git rev-parse HEAD)"
+    openshield_changes="$(git status --porcelain)"
+
+    if [[ "$openshield_origin" != "https://github.com/patricktouch/openshield-platform.git" ||
+          "$openshield_head" != "${OPENSHIELD_RELEASE_COMMIT,,}" ||
+          -n "$openshield_changes" ]]; then
+        echo "STOP: repository identity, revision, or working files do not match." >&2
+        exit 1
+    fi
+
+    for openshield_file in \
+        backend/requirements.lock.txt \
+        tools/setup-python-runtime.sh \
+        packaging/systemd/10-runtime.conf
+    do
+        if [[ ! -s "$openshield_file" ]]; then
+            echo "STOP: required file is missing or empty: $openshield_file" >&2
+            exit 1
+        fi
+    done
 
     python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), "This baseline expects Python 3.12"'
     rpm -q openshield-server >/dev/null
     bash -n tools/setup-python-runtime.sh
 
+    sudo -v
     if sudo test -e /opt/openshield/venv || sudo test -L /opt/openshield/venv; then
-        echo "STOP: /opt/openshield/venv already exists. Do not rebuild it blindly." >&2
+        echo "STOP: an OpenShield virtual environment already exists. Contact the team." >&2
         exit 1
     fi
 
     sudo systemctl stop openshield
     sudo bash tools/setup-python-runtime.sh
     /opt/openshield/venv/bin/python -m pip check
+    echo "PASS: Python dependencies are provisioned. Team deployment handoff is next."
 )
 ```
-
-The snapshot still requires downloads from the configured Python package index. Do not independently upgrade pip or application packages after installation merely to remove an upgrade notice. Record the tested versions instead.
 
 Expected dependency-check output:
 
@@ -620,34 +643,38 @@ Expected dependency-check output:
 No broken requirements found.
 ```
 
-`pip check` validates dependency compatibility, not application functionality or absence of security vulnerabilities. [R6]
+Continue only if the block completes successfully and prints its final PASS message. `pip check` checks dependency compatibility; application and scanner validation are separate steps.
 
-If provisioning fails, leave OpenShield stopped and preserve the error. Do not delete the partially built environment or rerun the script without reviewing the failure.
+If provisioning fails, stop and contact the team with the error. Preserve the partially prepared environment for review. After the service has been stopped, keep it stopped until the deployment handoff is complete.
 
-## 12.8 What is complete, and what still needs deployment
+### 12.8 Team deployment handoff before startup
 
-This section downloads a reviewed source revision and provisions its Python dependencies at:
+Completing this section downloads the selected source and prepares Python dependencies in `/opt/openshield/venv`.
 
-```text
-/opt/openshield/venv
-```
+Cloning the repository into the administrator's home directory does not deploy the matching application files, templates, or database changes into the installed application.
 
-**Cloning into `~/src/openshield-platform` does not deploy newer `backend/main.py`, templates, or schema repairs into `/opt/openshield/backend`.** The runtime script's reviewed behavior must be checked; do not assume it deploys those files.
+> **Stop here for the OpenShield team handoff.**
+>
+> The team must complete or confirm the approved application deployment, database setup or migrations, and required configuration before service startup.
+>
+> Record the deployed revision and the team's completion confirmation before continuing to the startup checks in Section 15.
 
-Continue to Section 13 to install the reviewed systemd drop-in. Before claiming the complete repaired baseline is reproduced, Patrick must also supply the approved application-file deployment/migration procedure or an updated source-built RPM for that same release. A working virtual environment alone leaves the original RPM's application code unchanged.
+With the team, confirm:
 
-Keep OpenShield stopped until its matching application files, configuration, and database plan have been verified. Do not run `openshield-setup` as a substitute for these steps, and do not run unreviewed download-to-shell pipelines.
+- The application files and templates match the selected pilot revision.
+- The required database initialization or migrations are complete.
+- The required configuration is in place.
+- The systemd override and configuration steps in Sections 13 and 14 are complete.
+
+Keep OpenShield stopped until these items are complete. Continue to the startup checks in Section 15 after the team confirms readiness.
 
 ### Section 12 references
 
-- [R1] GitHub, Managing deploy keys: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
-- [R2] GitHub, SSH key fingerprints: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
-- [R3] GitHub, Testing your SSH connection: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection
-- [R4] Git, git-clone: https://git-scm.com/docs/git-clone
-- [R5] Git, git-checkout: https://git-scm.com/docs/git-checkout
-- [R6] pip, pip check: https://pip.pypa.io/en/stable/cli/pip_check/
-- [R7] pip, pip freeze: https://pip.pypa.io/en/stable/cli/pip_freeze/
-
+- [GitHub: About remote repositories](https://docs.github.com/en/get-started/git-basics/about-remote-repositories)
+- [Git: git clone](https://git-scm.com/docs/git-clone)
+- [Git: git checkout](https://git-scm.com/docs/git-checkout)
+- [pip: pip check](https://pip.pypa.io/en/stable/cli/pip_check/)
+---
 Revision prepared: 2026-10-29. Commands require execution and validation on the new VM; no remote deployment was performed when authoring this section.
 
 ---
