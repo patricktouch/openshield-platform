@@ -1,43 +1,104 @@
-# OpenShield Platform
+<p align="center">
+  <img src="docs/images/openshield-logo.png" alt="OpenShield logo" width="180">
+</p>
 
-OpenShield is a capstone security assessment platform.
+<h1 align="center">OpenShield</h1>
 
-This repository is being reconstructed from an RPM supplied by Anshuman, a team member so that development can move to a transparent, source-controlled workflow.
+<p align="center"><strong>Every organization deserves a fighting chance.</strong></p>
 
-## Repository goals
+<p align="center">
+  A capstone security assessment platform for organizations with limited security resources.
+</p>
 
-- Preserve recovered source with provenance.
-- Reproduce deployment on a clean CentOS Stream 10 VM.
-- Document missing runtime and packaging assumptions.
-- Move development to issue -> branch -> pull request -> review -> merge.
-- Build future RPM releases from reviewed source commits.
+<p align="center">
+  <a href="https://openshield.net">Project website</a> ·
+  <a href="https://www.ischool.berkeley.edu/programs/mics/capstone/2026c-fall/openshield-guided-security-assessment-organizations-without">Berkeley capstone project</a> ·
+  <a href="mailto:contact@openshield.net">Contact the team</a>
+</p>
 
-## Current status
+## Why OpenShield
 
-The supplied RPM has been statically analyzed and successfully installed on a clean CentOS Stream 10 VM.
+Small organizations carry significant security responsibilities with limited staff, time, and budget. Their systems support people and services their communities depend on.
 
-Application runtime configuration and dependency reconstruction are still in progress.
+OpenShield brings assessment tools, information about systems, and understandable findings into a shared workflow. Our goal is to help resource-constrained organizations see what needs attention and work toward practical improvements.
 
-## Provenance
+**Project stage:** Working capstone prototype. The examples below show lab demonstrations. Public build and installation guides are being prepared.
 
-Original RPM:
+## See OpenShield in practice
 
-`openshield-server-1.0.0-1.el10.noarch.rpm`
+The results view connects assessment checks and findings to the systems being assessed. It keeps the finding source, severity, and detected services visible so a reviewer can understand the context.
 
-SHA-256:
+<p align="center">
+  <a href="docs/images/openshield-lab-results.png">
+    <img src="docs/images/openshield-lab-results.png" alt="OpenShield lab results showing assessment check statuses, security findings, finding sources, and detected services." width="900">
+  </a>
+</p>
 
-`e7ab76cf948961e0fe97207eff2f2276910e0b25473bd70e7a6457562bdb9a83`
+*Example from the OpenShield lab. This captured view distinguishes failed checks from checks that returned an error. Its remediation-progress panel is a placeholder.*
 
-The RPM is unsigned. Repository attribution and licensing are still being verified with the original author.
+[Open the full-size results image](docs/images/openshield-lab-results.png)
 
-## Security
+## What the project brings together
 
-Do not commit:
+| Area | What a reviewer can see |
+| --- | --- |
+| Systems and services | Which assets were assessed and which services were detected. |
+| Assessment findings | Recorded findings connected to their asset, severity, and assessment source. |
+| Check outcomes | Status labels that distinguish a failed check from a check that returned an error. |
+| Assessment workflow | Discovery and selected assessments brought into a shared application. |
 
-- API keys
-- SSH private keys
-- tokens
-- runtime databases
-- real scan data
-- VM images
-- generated environment files
+Capstone lab demonstrations include:
+
+- Nmap discovery and repeatability.
+- Nuclei vulnerability assessment.
+- Credentialed Linux assessment over SSH.
+- Authenticated Nuclei assessment.
+
+These demonstrations describe the project's lab work. They do not establish validation across every deployment environment.
+
+## The physical demonstration rig
+
+The OpenShield mini-rig gives the project a portable physical setting for demonstrations. It combines computing and network equipment in a 3D-printed enclosure.
+
+<p align="center">
+  <a href="docs/images/openshield-mini-rig.png">
+    <img src="docs/images/openshield-mini-rig.png" alt="OpenShield demonstration rig with a mini PC, patch panel, firewall, and switch in a white and blue printed enclosure." width="700">
+  </a>
+</p>
+
+*The capstone demonstration hardware. Enclosure assembly documentation is in preparation.*
+
+## Project direction
+
+Our goal is a connected security workflow:
+
+**Discover → Assess → Prioritize → Remediate → Verify → Report**
+
+Guided assessment, remediation, verification, and reporting are areas of ongoing development. We distinguish demonstrated lab behavior from the broader lifecycle we are building toward.
+
+## Explore the project
+
+- **Project overview and current materials:** [openshield.net](https://openshield.net).
+- **Build and installation documentation:** [Build & Install](https://openshield.net/#build). Public guides are being prepared.
+- **Recorded demonstration:** In preparation.
+- **Questions or interest in the nonprofit pilot:** [contact@openshield.net](mailto:contact@openshield.net).
+
+## Contributing
+
+We welcome discussion of documentation improvements, reproducible bug reports, and focused code changes. Describe the proposed change, work on a feature branch, and submit a pull request for review. Include the steps used to validate behavior and any known limitations.
+
+Use systems you own or have explicit permission to assess. Keep credentials, API keys, SSH private keys, tokens, runtime databases, real scan data, VM images, and generated environment files out of commits. Use sanitized lab examples in public reports.
+
+## Team and academic context
+
+OpenShield is a Fall 2026 capstone project in the Master of Information and Cybersecurity (MICS) program at the UC Berkeley School of Information.
+
+- [Patrick Touch](https://www.linkedin.com/in/patrick-touch/)
+- [Anshuman Sachdeva](https://www.linkedin.com/in/anshuman-sachdeva-00090/)
+- [Herbert Thomas](https://www.linkedin.com/in/herbert-thomas/)
+
+## Project history and licensing
+
+This repository continues the team's capstone implementation, initially distributed as an RPM. Its original package details and reconstruction history are retained in [Project provenance](docs/PROJECT_PROVENANCE.md).
+
+Repository attribution and licensing are still being finalized.
