@@ -26,7 +26,7 @@ OpenShield brings assessment tools, information about systems, and understandabl
 nonprofit pilots. The examples below show lab demonstrations. A draft lab
 setup runbook is available for deployments coordinated with the OpenShield
 team. 
-The mini-rig assembly guide is located on [openshield.net](https://openshield.net)
+- **Mini-rig assembly guide:** [View and download the PDF](https://openshield.net/#build).
 ## See OpenShield in practice
 
 The results view connects assessment checks and findings to the systems being assessed. It keeps the finding source, severity, and detected services visible so a reviewer can understand the context.
