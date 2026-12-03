@@ -26,7 +26,9 @@ OpenShield brings assessment tools, information about systems, and understandabl
 nonprofit pilots. The examples below show lab demonstrations. A draft lab
 setup runbook is available for deployments coordinated with the OpenShield
 team. 
+
 - **Mini-rig assembly guide:** [View and download the PDF](https://openshield.net/#build).
+
 ## See OpenShield in practice
 
 The results view connects assessment checks and findings to the systems being assessed. It keeps the finding source, severity, and detected services visible so a reviewer can understand the context.
@@ -69,7 +71,7 @@ The OpenShield mini-rig gives the project a portable physical setting for demons
   </a>
 </p>
 
-*The capstone demonstration hardware. Enclosure assembly documentation is in preparation.*
+*The capstone demonstration hardware. [View the mini-rig assembly guide](https://openshield.net/#build).*
 
 ## Project direction
 
@@ -83,7 +85,7 @@ Guided assessment, remediation, verification, and reporting are areas of ongoing
 
 - **Project overview and current materials:** [openshield.net](https://openshield.net).
 - **Pilot lab setup:** [Draft lab setup runbook](docs/deployment/OpenShield_M70q_Lab_Replication_Runbook.md). Setup is coordinated with the OpenShield team.
-- **Mini-rig assembly guide:** In preparation.
+- **Mini-rig assembly guide:** [View and download the PDF](https://openshield.net/#build).
 - **Recorded demonstration:** In preparation.
 - **Questions or interest in the nonprofit pilot:** [contact@openshield.net](mailto:contact@openshield.net).
 
