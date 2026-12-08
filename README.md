@@ -86,7 +86,7 @@ Guided assessment, remediation, verification, and reporting are areas of ongoing
 - **Project overview and current materials:** [openshield.net](https://openshield.net).
 - **Pilot lab setup:** [Draft lab setup runbook](docs/deployment/OpenShield_M70q_Lab_Replication_Runbook.md). Setup is coordinated with the OpenShield team.
 - **Mini-rig assembly guide:** [View and download the PDF](https://openshield.net/#build).
-- **Recorded demonstration:** In preparation.
+- **Recorded demonstration:** [Watch the OpenShield capstone demo](https://openshield.net/#demo).
 - **Questions or interest in the nonprofit pilot:** [contact@openshield.net](mailto:contact@openshield.net).
 
 ## Contributing
