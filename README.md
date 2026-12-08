@@ -22,14 +22,19 @@ Small organizations carry significant security responsibilities with limited sta
 
 OpenShield brings assessment tools, information about systems, and understandable findings into a shared workflow. Our goal is to help resource-constrained organizations see what needs attention and work toward practical improvements.
 
-**Project stage:** Working capstone prototype preparing for team-assisted
-nonprofit pilots. The examples below show lab demonstrations. A draft lab
-setup runbook is available for deployments coordinated with the OpenShield
-team. 
+**Project stage:** Working capstone platform with 14 V2 features implemented and demonstrated by the development team. The recorded demonstration and mini-rig assembly guide are available on the project website. Pilot deployments and assessments are coordinated with the OpenShield team using the draft lab setup runbook.
 
 - **Mini-rig assembly guide:** [View and download the PDF](https://openshield.net/#build).
 
 ## See OpenShield in practice
+
+### Recorded capstone demonstration
+
+Watch the OpenShield capstone demonstration and see the platform in action.
+
+**[Watch the demo on openshield.net](https://openshield.net/#demo)** · [Watch on YouTube](https://youtu.be/4UtrfnNkghI)
+
+### Lab-results example
 
 The results view connects assessment checks and findings to the systems being assessed. It keeps the finding source, severity, and detected services visible so a reviewer can understand the context.
 
@@ -43,23 +48,31 @@ The results view connects assessment checks and findings to the systems being as
 
 [Open the full-size results image](docs/images/openshield-lab-results.png)
 
-## What the project brings together
+## V1 foundation and V2 capabilities
 
-| Area | What a reviewer can see |
-| --- | --- |
-| Systems and services | Which assets were assessed and which services were detected. |
-| Assessment findings | Recorded findings connected to their asset, severity, and assessment source. |
-| Check outcomes | Status labels that distinguish a failed check from a check that returned an error. |
-| Assessment workflow | Discovery and selected assessments brought into a shared application. |
+### V1: Documented lab validation
 
-Capstone lab demonstrations include:
+The project's foundational lab demonstrations include:
 
 - Nmap discovery and repeatability.
 - Nuclei vulnerability assessment.
 - Credentialed Linux assessment over SSH.
 - Authenticated Nuclei assessment.
 
-These demonstrations describe the project's lab work. They do not establish validation across every deployment environment.
+### V2: Implemented and demonstrated features
+
+The development team has implemented and demonstrated 14 V2 features, organized into four groups:
+
+| Capability group | Features |
+| --- | --- |
+| Access & Visibility | Role-Based Access (Admin, IT, Analyst, Management); Asset Discovery. |
+| Security Assessments | OS Vulnerability Scanning; Web Server Vulnerability Scanning; SSL/TLS Scanning; Credentialed Assessment; CIS Benchmark Review; File Security Analyzer. |
+| Findings & Remediation | Findings History; Executive Reports for Management; Remediation of Limited or Selected Approved Gaps. |
+| AI & Security Investigation | AI Attack Path and Attack Flow; AI War Room; Device Breach Investigation. |
+
+[Explore the V1 foundation and V2 capabilities](https://openshield.net/#status) on the project website.
+
+The V1 lab records and V2 team demonstrations describe the project's development progress. Broader environment validation and nonprofit pilot testing are the next phase. Coordinate the source revision, package, and setup for a pilot with the OpenShield team.
 
 ## The physical demonstration rig
 
@@ -84,6 +97,7 @@ Guided assessment, remediation, verification, and reporting are areas of ongoing
 ## Explore the project
 
 - **Project overview and current materials:** [openshield.net](https://openshield.net).
+- **V1 foundation and V2 capabilities:** [Explore the platform](https://openshield.net/#status).
 - **Pilot lab setup:** [Draft lab setup runbook](docs/deployment/OpenShield_M70q_Lab_Replication_Runbook.md). Setup is coordinated with the OpenShield team.
 - **Mini-rig assembly guide:** [View and download the PDF](https://openshield.net/#build).
 - **Recorded demonstration:** [Watch the OpenShield capstone demo](https://openshield.net/#demo).
