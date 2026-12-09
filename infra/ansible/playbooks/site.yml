@@ -1,0 +1,16 @@
+---
+# Full build: baseline both VMs, deploy the core, set up the scanner,
+# then verify the whole path end to end.
+#   ansible-playbook playbooks/site.yml --ask-vault-pass
+
+- name: Baseline
+  ansible.builtin.import_playbook: common.yml
+
+- name: Core server
+  ansible.builtin.import_playbook: core.yml
+
+- name: Scanner
+  ansible.builtin.import_playbook: scan.yml
+
+- name: Verify
+  ansible.builtin.import_playbook: verify.yml

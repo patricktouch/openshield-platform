@@ -1,0 +1,21 @@
+---
+- name: OpenShield core server (CentOS Stream 10)
+  hosts: core
+  pre_tasks:
+    - name: Confirm this is an EL host
+      ansible.builtin.assert:
+        that: ansible_os_family == "RedHat"
+        fail_msg: "core.yml targets CentOS Stream 10; {{ inventory_hostname }} is {{ ansible_distribution }}."
+    - name: Confirm vault secrets are loaded
+      ansible.builtin.assert:
+        that:
+          - vault_dashboard_password is defined
+          - vault_windows_agent_token is defined
+          - "'CHANGE-ME' not in vault_dashboard_password"
+          - "'CHANGE-ME' not in vault_windows_agent_token"
+        fail_msg: "Fill in and encrypt group_vars/all/vault.yml (see README)."
+    - name: Find the controller address for this SSH session
+      ansible.builtin.set_fact:
+        controller_ip: "{{ (ansible_env.SSH_CLIENT | default('')).split(' ') | first }}"
+  roles:
+    - openshield_core

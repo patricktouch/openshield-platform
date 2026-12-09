@@ -35,3 +35,10 @@ Thumbs.db
 .vscode/
 .idea/
 docs/personal_notes/
+
+# Ansible (local-only files)
+infra/ansible/inventory/hosts.ini
+infra/ansible/artifacts/
+infra/ansible/collections/
+.vault-pass*
+*.vault-pass

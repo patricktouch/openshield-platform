@@ -1,0 +1,86 @@
+---
+# End-to-end checks. Safe to run any time; changes nothing except the
+# core service account's known_hosts entry for the scanner.
+#   ansible-playbook playbooks/verify.yml --ask-vault-pass
+
+- name: Verify the OpenShield appliance
+  hosts: core
+  gather_facts: false
+  vars:
+    verify_ssh: >-
+      ssh -i {{ openshield_ssh_key }}
+      -o BatchMode=yes -o ConnectTimeout=10
+      -o StrictHostKeyChecking=accept-new
+      -o UserKnownHostsFile={{ openshield_state_dir }}/known_hosts
+      {{ scanner_user }}@{{ scan_ip }}
+  tasks:
+    - name: "V1 Service is active"
+      ansible.builtin.command: systemctl is-active openshield
+      changed_when: false
+
+    - name: "V2 Repository smoke test (service, loopback listener, /health, dashboard)"
+      ansible.builtin.script:
+        cmd: "{{ playbook_dir }}/../../../tools/smoke-test.sh"
+        executable: /bin/bash
+      changed_when: false
+      register: verify_smoke
+
+    - name: "V3 Dashboard over HTTPS with login"
+      ansible.builtin.uri:
+        url: "https://127.0.0.1:{{ core_https_port }}/"
+        url_username: "{{ core_dashboard_user }}"
+        url_password: "{{ vault_dashboard_password }}"
+        force_basic_auth: true
+        validate_certs: false
+        status_code: 200
+      no_log: true
+
+    - name: "V4 Dashboard refuses requests without login"
+      ansible.builtin.uri:
+        url: "https://127.0.0.1:{{ core_https_port }}/"
+        validate_certs: false
+        status_code: 401
+
+    - name: "V5 Core can reach Kali as the runner"
+      ansible.builtin.command: "{{ verify_ssh }} hostname"
+      become: true
+      become_user: openshield
+      changed_when: false
+      register: verify_hostname
+
+    - name: "V6 Approved tools are present on Kali"
+      ansible.builtin.command: "{{ verify_ssh }} command -v {{ item }}"
+      become: true
+      become_user: openshield
+      changed_when: false
+      loop: [nmap, nuclei, nikto, whatweb, sslscan, testssl.sh, dirb]
+
+    - name: "V7 Kali refuses non-approved commands"
+      ansible.builtin.command: "{{ verify_ssh }} cat /etc/passwd"
+      become: true
+      become_user: openshield
+      changed_when: false
+      register: verify_denied
+      failed_when: verify_denied.rc == 0
+      when: hostvars[groups['scan'][0]]['scan_enforce_command_allowlist'] | default(true) | bool
+
+    - name: "V8 Kali refuses chained commands"
+      ansible.builtin.command: "{{ verify_ssh }} 'nmap --version; id'"
+      become: true
+      become_user: openshield
+      changed_when: false
+      register: verify_chain
+      failed_when: verify_chain.rc == 0 and 'uid=' in verify_chain.stdout
+      when: hostvars[groups['scan'][0]]['scan_enforce_command_allowlist'] | default(true) | bool
+
+    - name: Read the deployed release marker
+      ansible.builtin.command: cat {{ openshield_home }}/RELEASE
+      changed_when: false
+      register: verify_release
+
+    - name: Summary
+      ansible.builtin.debug:
+        msg:
+          - "Release on core: {{ verify_release.stdout | replace('\n', ' | ') }}"
+          - "Scanner hostname: {{ verify_hostname.stdout }}"
+          - "All checks passed. Record V1-V8 in the build log; V9+ (real scans, scope rejection, reboot) are manual."

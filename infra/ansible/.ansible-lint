@@ -1,0 +1,7 @@
+---
+# Register names use short core_/scan_ prefixes for readability.
+skip_list:
+  - var-naming[no-role-prefix]
+  - command-instead-of-module  # read-only git queries on the control laptop
+exclude_paths:
+  - collections/

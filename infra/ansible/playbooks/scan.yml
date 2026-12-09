@@ -1,0 +1,19 @@
+---
+- name: OpenShield scanner node (Kali)
+  hosts: scan
+  pre_tasks:
+    - name: Confirm this is a Debian-family host
+      ansible.builtin.assert:
+        that: ansible_os_family == "Debian"
+        fail_msg: "scan.yml targets Kali; {{ inventory_hostname }} is {{ ansible_distribution }}."
+    - name: Confirm the core server key exists (run core.yml first)
+      ansible.builtin.stat:
+        path: /var/lib/openshield/id_ed25519.pub
+      delegate_to: "{{ groups['core'][0] }}"
+      register: scan_core_key
+      failed_when: not scan_core_key.stat.exists
+    - name: Find the controller address for this SSH session
+      ansible.builtin.set_fact:
+        controller_ip: "{{ (ansible_env.SSH_CLIENT | default('')).split(' ') | first }}"
+  roles:
+    - openshield_scanner

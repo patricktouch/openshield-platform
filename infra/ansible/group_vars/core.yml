@@ -1,0 +1,45 @@
+---
+# ============================================================
+# CentOS Stream 10 core server (OpenShield front end + back end)
+# ============================================================
+
+# Root of the repository checkout on the control laptop. The code deployed
+# is exactly what is checked out there, so check out a release tag first.
+openshield_repo_root: "{{ playbook_dir }}/../../.."
+
+# Refuse to deploy unless the checkout is on a tag with no local changes.
+# Set to true only for lab testing.
+openshield_allow_untagged: false
+
+# Paths expected by backend/main.py and the validated runtime docs.
+openshield_home: "/opt/openshield"
+openshield_backend_dir: "/opt/openshield/backend"
+openshield_venv: "/opt/openshield/venv"
+openshield_config_dir: "/etc/openshield"
+openshield_state_dir: "/var/lib/openshield"
+openshield_ssh_key: "/var/lib/openshield/id_ed25519"
+openshield_bind_host: "127.0.0.1"
+openshield_bind_port: 8443
+
+# GenAI: gemini | openai | none
+openshield_genai_provider: "none"
+
+# HTTPS reverse proxy (nginx) in front of the loopback-only app.
+core_https_port: 443
+core_tls_common_name: "openshield-core"
+core_tls_days: 825
+# Long scans run inside a single request, so allow long proxy timeouts.
+core_proxy_timeout_seconds: 900
+
+# Sources allowed to reach the dashboard over HTTPS and SSH.
+core_dashboard_allowed_sources:
+  - "{{ mgmt_subnet }}"
+
+# Sources allowed to POST Windows agent reports to
+# /api/agents/windows/report (agent token still required).
+core_agent_allowed_sources:
+  - "{{ mgmt_subnet }}"
+
+# Dashboard login (nginx basic auth). The app itself has no login yet
+# (KNOWN_ISSUES OS-004), so this is a compensating control.
+core_dashboard_user: "openshield-admin"

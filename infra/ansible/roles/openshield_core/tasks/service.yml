@@ -1,0 +1,36 @@
+---
+- name: Apply pending handlers before health checks
+  ansible.builtin.meta: flush_handlers
+
+- name: Enable and start OpenShield
+  ansible.builtin.systemd_service:
+    name: openshield
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: Enable and start nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Wait for the app on loopback
+  ansible.builtin.wait_for:
+    host: "{{ openshield_bind_host }}"
+    port: "{{ openshield_bind_port }}"
+    timeout: 60
+
+- name: Check /health
+  ansible.builtin.uri:
+    url: "http://{{ openshield_bind_host }}:{{ openshield_bind_port }}/health"
+    return_content: true
+  register: core_health
+  failed_when: core_health.json.status | default('') != 'healthy'
+
+- name: Make sure the app is not listening on all interfaces
+  ansible.builtin.shell:
+    cmd: set -o pipefail && ss -lnt | grep -E '(0\.0\.0\.0|\[::\]|\*):{{ openshield_bind_port }}\b'
+  register: core_wide_listener
+  changed_when: false
+  failed_when: core_wide_listener.rc == 0

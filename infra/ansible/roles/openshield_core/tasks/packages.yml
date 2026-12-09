@@ -1,0 +1,43 @@
+---
+- name: Install core packages
+  ansible.builtin.dnf:
+    name:
+      - python3
+      - python3-pip
+      - python3-libselinux
+      - policycoreutils-python-utils
+      - nginx
+      - httpd-tools
+      - openssl
+      - sqlite
+      - firewalld
+      - dnf-automatic
+      - openssh-clients
+    state: present
+
+- name: Keep SELinux enforcing
+  ansible.posix.selinux:
+    policy: targeted
+    state: enforcing
+
+- name: Allow nginx to proxy to the local app port
+  ansible.posix.seboolean:
+    name: httpd_can_network_connect
+    state: true
+    persistent: true
+
+- name: Apply security updates automatically
+  ansible.builtin.lineinfile:
+    path: /etc/dnf/automatic.conf
+    regexp: "^{{ item.key }}\\s*="
+    line: "{{ item.key }} = {{ item.value }}"
+    insertafter: "^\\[commands\\]"
+  loop:
+    - { key: upgrade_type, value: security }
+    - { key: apply_updates, value: "yes" }
+
+- name: Enable dnf-automatic timer
+  ansible.builtin.systemd_service:
+    name: dnf-automatic.timer
+    state: started
+    enabled: true

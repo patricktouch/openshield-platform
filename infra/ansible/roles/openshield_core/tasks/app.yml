@@ -1,0 +1,59 @@
+---
+- name: Copy backend source from the release checkout
+  ansible.builtin.copy:
+    src: "{{ openshield_repo_root }}/backend/"
+    dest: "{{ openshield_backend_dir }}/"
+    owner: root
+    group: openshield
+    mode: "u=rwX,g=rX,o="
+    directory_mode: "0750"
+  notify: Restart openshield
+
+- name: Write release marker
+  ansible.builtin.copy:
+    dest: "{{ openshield_home }}/RELEASE"
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      release={{ openshield_release }}
+      commit={{ openshield_commit }}
+      deployed_by={{ lookup('env', 'USER') | default('unknown', true) }}
+      deployed_at={{ now(utc=true).isoformat() }}
+
+- name: Create the Python virtual environment
+  ansible.builtin.command:
+    cmd: python3 -m venv {{ openshield_venv }}
+    creates: "{{ openshield_venv }}/bin/python"
+
+- name: Install locked Python dependencies
+  ansible.builtin.pip:
+    requirements: "{{ openshield_backend_dir }}/requirements.lock.txt"
+    virtualenv: "{{ openshield_venv }}"
+  notify: Restart openshield
+
+- name: Check dependency consistency
+  ansible.builtin.command:
+    cmd: "{{ openshield_venv }}/bin/python -m pip check"
+  changed_when: false
+
+- name: Write the OpenShield environment file
+  ansible.builtin.template:
+    src: openshield.env.j2
+    dest: "{{ openshield_config_dir }}/openshield.env"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: Restart openshield
+
+- name: Install the systemd unit
+  ansible.builtin.template:
+    src: openshield.service.j2
+    dest: /etc/systemd/system/openshield.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart openshield
